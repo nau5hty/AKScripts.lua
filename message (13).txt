@@ -1,0 +1,578 @@
+local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/Panel.lua"))()
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Character = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
+local RemoteFunction = nil
+local t1 = {
+	["loop kill"] = false,
+	["loop tools"] = false,
+	burn = false
+}
+local v7 = lib:Window({
+	Name = "F3X Panel",
+	Title = "<font color=\"#ffb31a\">F3X</font> Panel",
+	Hidden = false,
+	Key = Enum.KeyCode.Insert
+})
+local v8 = v7:AddTab({
+	Name = "Builds",
+	Icon = "7072706318",
+	Selected = true
+})
+local v9 = v7:AddTab({
+	Name = "Grief",
+	Icon = "7072723685",
+	Selected = false
+})
+local v10 = v7:AddTab({
+	Name = "Maps",
+	Icon = "7072718631",
+	Selected = false
+})
+local v11 = v7:AddTab({
+	Name = "Players",
+	Icon = "7072724538",
+	Selected = false
+})
+local v12 = v7:AddTab({
+	Name = "Credits",
+	Icon = "7072724538",
+	Selected = false
+})
+
+local function v13()
+	pcall(function()
+		if not Character then
+			return
+		end
+
+		local v14 = Character
+
+		for _, descendant in pairs(v14:GetDescendants()) do
+			if descendant.Name == "SyncAPI" then
+				RemoteFunction = descendant:FindFirstChildWhichIsA("RemoteFunction")
+			end
+		end
+
+		if RemoteFunction then
+			return
+		end
+
+		for _, descendant in pairs(Players.LocalPlayer.Backpack:GetDescendants()) do
+			if descendant.Name == "SyncAPI" then
+				RemoteFunction = descendant:FindFirstChildWhichIsA("RemoteFunction")
+			end
+		end
+	end)
+end
+
+RunService.Stepped:Connect(function()
+	v13()
+end)
+Players.LocalPlayer.CharacterAdded:Connect(function(_)
+	RemoteFunction = nil
+end)
+
+local function v19(p1)
+	local v20 = Players
+
+	for _, player in pairs(v20:GetPlayers()) do
+		if player.Name:lower():match(p1:lower()) then
+			return player
+		end
+
+		if player.DisplayName:lower():match(p1:lower()) then
+			return player
+		end
+	end
+
+	return nil
+end
+local function v23(p2)
+	if not (p2 and RemoteFunction) then
+		return
+	end
+
+	if typeof(p2) == "string" then
+		if p2 == "others" then
+			local v24 = Players
+			local v25, v26, v27 = pairs(v24:GetPlayers())
+			local t2 = {}
+
+			while true do
+				local v29
+
+				v27, v29 = v25(v26, v27)
+
+				if v27 == nil then
+					break
+				end
+
+				if v29 ~= Players.LocalPlayer then
+					t2[#t2 + 1] = v29.Character.Head
+				end
+			end
+
+			pcall(function()
+				RemoteFunction:InvokeServer("Remove", t2)
+			end)
+		else
+			if p2 ~= "all" then
+				return
+			end
+
+			local v30 = Players
+			local v31, v32, v33 = pairs(v30:GetPlayers())
+			local t3 = {}
+
+			while true do
+				local v35
+
+				v33, v35 = v31(v32, v33)
+
+				if v33 == nil then
+					break
+				end
+
+				t3[#t3 + 1] = v35.Character.Head
+			end
+
+			pcall(function()
+				RemoteFunction:InvokeServer("Remove", t3)
+			end)
+		end
+	else
+		pcall(function()
+			RemoteFunction:InvokeServer("Remove", { p2.Character.Head })
+		end)
+	end
+end
+local function v36(p3)
+	if not (p3 and RemoteFunction) then
+		return
+	end
+
+	if typeof(p3) == "string" then
+		if p3 == "others" then
+			local v37 = Players
+			local v38, v39, v40 = pairs(v37:GetPlayers())
+			local t4 = {}
+
+			while true do
+				local v42
+
+				v40, v42 = v38(v39, v40)
+
+				if v40 == nil then
+					break
+				end
+
+				if v42 ~= Players.LocalPlayer then
+					for _, child in pairs(v42.Character:GetChildren()) do
+						if child:IsA("Tool") then
+							t4[#t4 + 1] = child
+						end
+					end
+
+					for _, child in pairs(v42.Backpack:GetChildren()) do
+						if child:IsA("Tool") then
+							t4[#t4 + 1] = child
+						end
+					end
+				end
+			end
+
+			pcall(function()
+				RemoteFunction:InvokeServer("Remove", t4)
+			end)
+		else
+			if p3 ~= "all" then
+				return
+			end
+
+			local v47 = Players
+			local v48, v49, v50 = pairs(v47:GetPlayers())
+			local t5 = {}
+
+			while true do
+				local v52
+
+				v50, v52 = v48(v49, v50)
+
+				if v50 == nil then
+					break
+				end
+
+				for _, child in pairs(v52.Character:GetChildren()) do
+					if child:IsA("Tool") then
+						t5[#t5 + 1] = child
+					end
+				end
+
+				for _, child in pairs(v52.Backpack:GetChildren()) do
+					if child:IsA("Tool") then
+						t5[#t5 + 1] = child
+					end
+				end
+			end
+
+			pcall(function()
+				RemoteFunction:InvokeServer("Remove", t5)
+			end)
+		end
+	else
+		local v57, v58, v59 = pairs(p3.Character:GetChildren())
+		local t6 = {}
+
+		while true do
+			local v61
+
+			v59, v61 = v57(v58, v59)
+
+			if v59 == nil then
+				break
+			end
+
+			if v61:IsA("Tool") then
+				t6[#t6 + 1] = v61
+			end
+		end
+
+		for _, child in pairs(p3.Backpack:GetChildren()) do
+			if child:IsA("Tool") then
+				t6[#t6 + 1] = child
+			end
+		end
+
+		pcall(function()
+			RemoteFunction:InvokeServer("Remove", t6)
+		end)
+	end
+end
+local function v64(p4)
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/buildloader.lua"))():LoadBuild(p4, RemoteFunction)
+end
+
+local Basic = v8:Section("Basic")
+local s1 = ""
+
+Basic:Input({
+	Name = "Skybox id",
+	ClearOnFocus = false,
+	PlaceHolder = "rbxassetid",
+	Text = "",
+	Callback = function(p5)
+		s1 = p5
+	end
+})
+Basic:Button({
+	Name = "SkyBox",
+	Callback = function()
+		v64(loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/maps/skybox"))():load(s1))
+	end
+})
+
+local Grief = v9:Section("Grief")
+local n1 = 6
+local s2 = ""
+
+Grief:Label("Fire")
+Grief:Input({
+	Name = "Size",
+	ClearOnFocus = false,
+	Text = "6",
+	PlaceHolder = "Fire Size",
+	Callback = function(p6)
+		n1 = tonumber(p6)
+	end
+})
+Grief:Toggle({
+	Name = "Burn all",
+	Enabled = false,
+	Callback = function(p7)
+		t1.burn = p7
+
+		while t1.burn do
+			wait()
+
+			local v70, v71, v72 = pairs(game.Workspace:GetDescendants())
+			local t7 = {}
+
+			while true do
+				local v74
+
+				v72, v74 = v70(v71, v72)
+
+				if v72 == nil then
+					break
+				end
+
+				if v74:IsA("Part") or (v74:IsA("SpawnLocation") or (v74:IsA("WedgePart") or (v74:IsA("CornerWedgePart") or (v74:IsA("TrussPart") or (v74:IsA("Seat") or (v74:IsA("MeshPart") or v74:IsA("VehicleSeat"))))))) then
+					local t8 = {
+						DecorationType = "Fire",
+						Part = v74,
+						Size = n1
+					}
+
+					t7[#t7 + 1] = t8
+				end
+			end
+
+			RemoteFunction:InvokeServer("CreateDecorations", t7)
+		end
+	end
+})
+Grief:Button({
+	Name = "Remove Fire",
+	Callback = function()
+		local v76, v77, v78 = pairs(game.Workspace:GetDescendants())
+		local t9 = {}
+
+		while true do
+			local v80
+
+			v78, v80 = v76(v77, v78)
+
+			if v78 == nil then
+				break
+			end
+
+			if v80:IsA("Fire") then
+				t9[#t9 + 1] = v80
+			end
+		end
+
+		RemoteFunction:InvokeServer("Remove", t9)
+	end
+})
+Grief:Label("Troll")
+Grief:Button({
+	Name = "Unanchor all",
+	Callback = function()
+		local v81, v82, v83 = pairs(game.Workspace:GetDescendants())
+		local t10 = {}
+
+		while true do
+			local v85
+
+			v83, v85 = v81(v82, v83)
+
+			if v83 == nil then
+				break
+			end
+
+			if not Players:GetPlayerFromCharacter(v85:FindFirstAncestorWhichIsA("Model")) and (v85:IsA("Part") or (v85:IsA("SpawnLocation") or (v85:IsA("WedgePart") or (v85:IsA("CornerWedgePart") or (v85:IsA("TrussPart") or (v85:IsA("Seat") or (v85:IsA("MeshPart") or v85:IsA("VehicleSeat")))))))) then
+				t10[#t10 + 1] = {
+					Anchored = false,
+					Part = v85
+				}
+			end
+		end
+
+		RemoteFunction:InvokeServer("SyncAnchor", t10)
+	end
+})
+Grief:Input({
+	Name = "Decal ID",
+	ClearOnFocus = false,
+	Text = "",
+	PlaceHolder = "Decal",
+	Callback = function(p8)
+		s2 = "rbxassetid://" .. p8
+	end
+})
+Grief:Button({
+	Name = "decal all (top)",
+	Callback = function()
+		local v86, v87, v88 = pairs(game.Workspace:GetDescendants())
+		local t11 = {}
+
+		while true do
+			local v90
+
+			v88, v90 = v86(v87, v88)
+
+			if v88 == nil then
+				break
+			end
+
+			if v90:IsA("Part") or (v90:IsA("SpawnLocation") or (v90:IsA("WedgePart") or (v90:IsA("CornerWedgePart") or (v90:IsA("TrussPart") or (v90:IsA("Seat") or (v90:IsA("MeshPart") or v90:IsA("VehicleSeat"))))))) then
+				t11[#t11 + 1] = {
+					Part = v90,
+					Face = Enum.NormalId.Top,
+					TextureType = "Decal",
+					Texture = s2
+				}
+			end
+		end
+
+		RemoteFunction:InvokeServer("CreateTextures", t11)
+		RemoteFunction:InvokeServer("SyncTexture", t11)
+	end
+})
+
+local Maps = v10:Section("Maps")
+local v92 = v10:Section("Custom Map")
+local v93 = v10:Section("Saved Maps")
+
+local function v94(p9)
+	v93:Button({
+		Name = p9,
+		Callback = function()
+			v64(loadstring(readfile("f3x maps/" .. p9))())
+		end
+	})
+end
+
+if not isfolder("f3x maps") then
+	makefolder("f3x maps")
+end
+
+local v95, v96, v97 = pairs(listfiles("f3x maps"))
+local v98 = t1
+local v99 = v64
+
+while true do
+	local v100
+
+	v97, v100 = v95(v96, v97)
+
+	if v97 == nil then
+		break
+	end
+
+	local v101 = string.split(v100, "/")
+
+	v94(v101[#v101])
+end
+
+Maps:Button({
+	Name = "Tree House",
+	Callback = function()
+		v99(loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/maps/tree-house.lua"))())
+	end
+})
+Maps:Button({
+	Name = "Crossroads",
+	Callback = function()
+		v99(loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/maps/crossroads.lua"))())
+	end
+})
+Maps:Button({
+	Name = "Doomspire",
+	Callback = function()
+		v99(loadstring(game:HttpGet("https://raw.githubusercontent.com/SkireScripts/F3X-Panel/main/maps/doomspire.lua"))())
+	end
+})
+
+local u102 = nil
+local u103 = nil
+
+v92:Input({
+	Name = "Custom Map",
+	ClearOnFocus = false,
+	PlaceHolder = "Map Source/Url",
+	Text = "",
+	Callback = function(p10)
+		u102 = p10
+	end
+})
+v92:Button({
+	Name = "Load Map",
+	Callback = function()
+		v99(loadstring(game:HttpGet(u102))())
+	end
+})
+v92:Input({
+	Name = "Map Name",
+	ClearOnFocus = false,
+	PlaceHolder = "Map Name",
+	Text = "",
+	Callback = function(p11)
+		u103 = p11
+	end
+})
+v92:Button({
+	Name = "Save Map",
+	Callback = function()
+		if isfolder("f3x maps") then
+			writefile("f3x maps/" .. u103 .. ".lua", game:HttpGet(u102))
+			v94(u103 .. ".lua")
+
+			return
+		end
+
+		makefolder("f3x maps")
+		writefile("f3x maps/" .. u103 .. ".lua", game:HttpGet(u102))
+		v94(u103 .. ".lua")
+	end
+})
+
+local v104 = v11:Section("Player Controls")
+local s3 = ""
+
+v104:Label("Target")
+v104:Input({
+	Name = "Target",
+	ClearOnFocus = false,
+	PlaceHolder = "User",
+	Text = "",
+	Callback = function(p12)
+		s3 = v19(p12:lower())
+
+		if s3 ~= nil then
+			return
+		end
+
+		s3 = p12:lower()
+	end
+})
+v104:Label("Kill")
+v104:Button({
+	Name = "Kill",
+	Callback = function()
+		v23(s3)
+	end
+})
+v104:Toggle({
+	Name = "Loop kill",
+	Enabled = false,
+	Callback = function(p13)
+		v98["loop kill"] = p13
+
+		while true do
+			repeat
+				wait()
+			until v98["loop kill"]
+
+			v23(s3)
+		end
+	end
+})
+v104:Label("Tools")
+v104:Button({
+	Name = "Remove tools",
+	Callback = function()
+		v36(s3)
+	end
+})
+v104:Toggle({
+	Name = "Loop remove tools",
+	Enabled = false,
+	Callback = function(p14)
+		v98["loop tools"] = p14
+
+		while true do
+			repeat
+				wait()
+			until v98["loop tools"]
+
+			v36(s3)
+		end
+	end
+})
+
+local Credits = v12:Section("Credits")
+
+Credits:Label("Skire - Main dev")
+Credits:Label("logs - idea guy")
