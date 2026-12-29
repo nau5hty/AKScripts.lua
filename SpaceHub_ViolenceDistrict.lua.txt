@@ -1,0 +1,4417 @@
+-- Deobfuscated by 2zvh | discord.gg/syncrypt
+
+if not game:IsLoaded() then
+	game.Loaded:Wait()
+end
+
+repeat
+	task.wait()
+until game:IsLoaded()
+
+if not _G.Agushka ~= true then
+	local RunService, CollectionService, Lighting, UserInputService, Workspace, PathfindingService, VirtualInputManager, localPlayer, currentCamera, tbl
+	local fn, fn2, fn3, fn4, fn5, fn6, fn7, fn8, tbl2, fn9
+	local walkSpeed, jumpPower, folder, tbl3, tbl4, fn10, tbl5, fn11, connection, fn12
+	local fn13, fn14, fn15, fn16, n, tbl6, tbl7, tbl8, fn17, n2
+
+	do
+		local Players = game:GetService("Players")
+		RunService = game:GetService("RunService")
+		CollectionService = game:GetService("CollectionService")
+		local Teams = game:GetService("Teams")
+		Lighting = game:GetService("Lighting")
+		UserInputService = game:GetService("UserInputService")
+		game:GetService("TweenService")
+		Workspace = game:GetService("Workspace")
+		local ReplicatedStorage = game:GetService("ReplicatedStorage")
+		PathfindingService = game:GetService("PathfindingService")
+		VirtualInputManager = game:GetService("VirtualInputManager")
+		localPlayer = Players.LocalPlayer
+		currentCamera = Workspace.CurrentCamera
+		local remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+		local function fn18(arg, key)
+			return arg and arg:FindFirstChild(key), 271430659
+		end
+
+		tbl = {}
+		local attacks = fn18(remotes, "Attacks")
+		tbl.BasicAttack = fn18(attacks, "BasicAttack")
+		tbl.Lunge = fn18(attacks, "Lunge")
+		local carry = fn18(remotes, "Carry")
+		tbl.CarrySurvivor = fn18(carry, "CarrySurvivorEvent")
+		tbl.DropSurvivor = fn18(carry, "DropSurvivorEvent")
+		tbl.HookEvent = fn18(carry, "HookEvent")
+		tbl.UnHookEvent = fn18(carry, "UnHookEvent")
+		tbl.SelfUnHook = fn18(carry, "SelfUnHookEvent")
+		local generator = fn18(remotes, "Generator")
+		tbl.RepairEvent = fn18(generator, "RepairEvent")
+		tbl.GenSkillEvent = fn18(generator, "SkillCheckEvent")
+		tbl.GenSkillResult = fn18(generator, "SkillCheckResultEvent")
+		local healing = fn18(remotes, "Healing")
+		tbl.HealEvent = fn18(healing, "HealEvent")
+		tbl.HealSkillEvent = fn18(healing, "SkillCheckEvent")
+		tbl.HealSkillResult = fn18(healing, "SkillCheckResultEvent")
+		tbl.VaultEvent = fn18(fn18(remotes, "Window"), "VaultEvent")
+		tbl.LeverEvent = fn18(fn18(remotes, "Exit"), "LeverEvent")
+		local items = fn18(remotes, "Items")
+		local parryingDagger = items and items:FindFirstChild("Parrying Dagger")
+		tbl.ParryEvent = fn18(parryingDagger, "parry")
+		tbl.ParryResult = fn18(parryingDagger, "parryResult")
+		tbl.GotBlinded = fn18(items and items:FindFirstChild("Flashlight"), "GotBlinded")
+
+		fn = function(arg, ...)
+			if not arg then
+				return false
+			end
+			local v = table.pack(...)
+
+			return pcall(function()
+				arg:FireServer(table.unpack(v, 1, v.n))
+			end)
+		end
+
+		local function findFirstChild()
+			return Teams:FindFirstChild("Survivors")
+		end
+
+		local function findFirstChild2()
+			return Teams:FindFirstChild("Killer")
+		end
+
+		fn2 = function()
+			return localPlayer.Character
+		end
+
+		fn3 = function()
+			local v = fn2()
+			if v then
+				return (v:FindFirstChild("HumanoidRootPart"))
+			end
+			return v
+		end
+
+		fn4 = function()
+			local v = fn2()
+			if v then
+				return (v:FindFirstChildOfClass("Humanoid"))
+			end
+			return v
+		end
+
+		fn5 = function()
+			local tagged = CollectionService:GetTagged("Killer")
+
+			for _, item in ipairs(tagged) do
+				if item:IsA("Model") and item:FindFirstChild("HumanoidRootPart") then
+					return item
+				end
+			end
+
+			return nil
+		end
+
+		fn6 = function()
+			local firstChild2 = findFirstChild2()
+			local flag = firstChild2 ~= nil
+			if flag then
+				return localPlayer.Team == firstChild2
+			end
+			return flag
+		end
+
+		fn7 = function()
+			local firstChild = findFirstChild()
+			local flag = firstChild ~= nil
+			if flag then
+				return localPlayer.Team == firstChild
+			end
+			return flag
+		end
+
+		fn8 = function()
+			if fn7() then
+				return true
+			end
+			local v = fn5()
+			local v2 = fn2()
+			local flag = v2 ~= nil
+
+			if flag then
+				flag = v ~= nil
+				if flag then
+					return v ~= v2
+				end
+			end
+
+			return flag
+		end
+
+		tbl2 = nil
+
+		fn9 = function()
+			local tbl9 = {}
+			local firstChild = findFirstChild()
+
+			if firstChild then
+				for _, player in ipairs(Players:GetPlayers()) do
+					if player ~= localPlayer and player.Team == firstChild then
+						local character = player.Character
+
+						if character then
+							local humanoid = character:FindFirstChildOfClass("Humanoid")
+							local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+							if humanoid and humanoidRootPart and humanoid.Health > 0 then
+								tbl9[#tbl9 + 1] = { player = player, char = character, hum = humanoid, hrp = humanoidRootPart }
+							end
+						end
+					end
+				end
+
+				return tbl9
+			end
+
+			return tbl9
+		end
+
+		local function fn19()
+			local tbl9 = {}
+			local char = fn5()
+
+			for _, player in ipairs(Players:GetPlayers()) do
+				if player ~= localPlayer then
+					local character = player.Character
+
+					if character then
+						local humanoid = character:FindFirstChildOfClass("Humanoid")
+						local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+						if humanoid and humanoidRootPart and humanoid.Health > 0 then
+							local isKiller = character == char or findFirstChild2() ~= nil and player.Team == findFirstChild2()
+							local n3 = #tbl9 + 1
+							local tbl10 = { player = player, char = character, hum = humanoid, hrp = humanoidRootPart }
+							local colKill
+
+							if isKiller then
+								colKill = tbl2.colKill or tbl2.colSurv
+							else
+								colKill = tbl2.colSurv
+								tbl10.color = colKill
+								tbl10.isKiller = isKiller
+								tbl9[n3] = tbl10
+								continue
+							end
+
+							tbl10.color = colKill
+							tbl10.isKiller = isKiller
+							tbl9[n3] = tbl10
+						end
+					end
+				end
+			end
+
+			if char and char ~= fn2() and not Players:GetPlayerFromCharacter(char) then
+				local humanoid = char:FindFirstChildOfClass("Humanoid")
+				local humanoidRootPart = char:FindFirstChild("HumanoidRootPart")
+				if humanoidRootPart and (not humanoid or humanoid.Health > 0) then
+					tbl9[#tbl9 + 1] = { char = char, hum = humanoid, hrp = humanoidRootPart, color = tbl2.colKill, isKiller = true }
+					return tbl9
+				end
+			end
+
+			return tbl9
+		end
+
+		tbl2 = {
+			espSurvivor = false,
+			espKiller = false,
+			espSCP = false,
+			nameTags = false,
+			distLabels = false,
+			removeFog = false,
+			fullbright = false,
+			customFOV = false,
+			fovValue = 70,
+			espGen = false,
+			espHook = false,
+			nearestHookOnly = false,
+			espPallet = false,
+			espWindow = false,
+			espGate = false,
+			espMaxDist = 1000,
+			colSurv = Color3.fromRGB(0, 200, 255),
+			colKill = Color3.fromRGB(255, 40, 40),
+			colSCP = Color3.fromRGB(200, 0, 255),
+			colGen = Color3.fromRGB(0, 255, 120),
+			colHook = Color3.fromRGB(255, 170, 0),
+			colPallet = Color3.fromRGB(180, 120, 60),
+			colWindow = Color3.new(1, 0, 1),
+			colGate = Color3.new(1, 1, 0),
+			burstAttack = false,
+			instantKill = false,
+			killRange = 12,
+			autoKill = false,
+			autoKillDelay = 0.15,
+			antiBlind = false,
+			noPalletStun = false,
+			killNoSlow = false,
+			autoPerfect = false,
+			autoPerfectMode = "Legit",
+			fastVault = false,
+			survNoSlow = false,
+			autoEscape = false,
+			fleeKiller = false,
+			fleeDist = 14,
+			panicDist = 26,
+			autoParry = false,
+			noFallDmg = false,
+			dodgePathfind = true,
+			dodgeShowPath = false,
+			dodgeProbePaths = false,
+			aimbot = false,
+			aimActive = false,
+			aimAlwaysMobile = false,
+			aimFOV = 90,
+			aimSmooth = 0.25,
+			aimPart = "Head",
+			aimPredict = false,
+			aimVisFOV = false,
+			walkSpeed = false,
+			speedValue = 32,
+			speedMethod = "WalkSpeed",
+			noclip = false,
+			fly = false,
+			flySpeed = 60,
+			flyMethod = "Velocity",
+			jumpPower = false,
+			jumpValue = 60,
+			infJump = false,
+			skyOn = false,
+			skyColor = Color3.fromRGB(120, 180, 255),
+			skyRGB = false,
+			skyRGBSpeed = 1,
+			crossOn = false,
+			crossMode = "Cross",
+			crossColor = Color3.new(1, 1, 1),
+			crossRGB = false,
+			crossRGBSpeed = 1,
+			crossRotSpeed = 0,
+			crossRadius = 18,
+			crossThick = 2,
+			boxEsp = false,
+			boxThick = 1.5,
+			trailOn = false,
+			trailSelf = false,
+			trailRGB = false,
+			trailRGBSpeed = 1,
+			trailColOther = Color3.fromRGB(0, 200, 255),
+			trailColSelf = Color3.fromRGB(0, 255, 120),
+			trailTime = 2,
+			movePath = false,
+			movePathThick = 2,
+			perfFPSBoost = false,
+		}
+
+		walkSpeed = 16
+		jumpPower = 50
+		folder = Instance.new("Folder")
+		folder.Name = "VD_ESP_" .. tostring(math.random(1000, 9999))
+		local hui
+
+		if gethui then
+			hui = gethui() or game:GetService("CoreGui")
+		else
+			hui = game:GetService("CoreGui")
+		end
+
+		folder.Parent = hui
+		tbl3 = {}
+		tbl4 = {}
+
+		local function fn20(adornee, fillColor)
+			local highlight = tbl3[adornee]
+
+			if not highlight then
+				highlight = Instance.new("Highlight")
+				highlight.FillTransparency = 0.65
+				highlight.OutlineTransparency = 0
+				highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+				highlight.Adornee = adornee
+				highlight.Parent = folder
+				tbl3[adornee] = highlight
+			end
+
+			highlight.FillColor = fillColor
+			highlight.OutlineColor = fillColor
+			highlight.Enabled = true
+			return highlight
+		end
+
+		local function fn21(adornee, textColor3)
+			local tbl9 = tbl4[adornee]
+
+			if not tbl9 then
+				local billboardGui = Instance.new("BillboardGui")
+				billboardGui.Size = UDim2.new(0, 170, 0, 36)
+				billboardGui.StudsOffset = Vector3.new(0, 2.6, 0)
+				billboardGui.AlwaysOnTop = true
+				billboardGui.MaxDistance = 10000
+				billboardGui.Adornee = adornee
+				billboardGui.Parent = folder
+				local textLabel = Instance.new("TextLabel")
+				textLabel.BackgroundTransparency = 1
+				textLabel.Size = UDim2.new(1, 0, 1, 0)
+				textLabel.Font = Enum.Font.GothamSemibold
+				textLabel.TextSize = 14
+				textLabel.TextStrokeTransparency = 0.4
+				textLabel.TextColor3 = Color3.new(1, 1, 1)
+				textLabel.Parent = billboardGui
+				tbl9 = { gui = billboardGui, label = textLabel }
+				tbl4[adornee] = tbl9
+			end
+
+			tbl9.label.TextColor3 = textColor3
+			tbl9.gui.Enabled = true
+			return tbl9
+		end
+
+		local tbl9 = {}
+
+		fn10 = function()
+			local tbl10 = {}
+
+			for _, descendant in ipairs(Workspace:GetDescendants()) do
+				if descendant:IsA("Model") and descendant ~= fn2() then
+					local str = descendant.Name:lower()
+
+					if (str == "scp" or str:match("^scp%d+$")) and descendant:FindFirstChild("HumanoidRootPart") and descendant:FindFirstChildOfClass("Humanoid") and not Players:GetPlayerFromCharacter(descendant) then
+						tbl10[#tbl10 + 1] = descendant
+					end
+				end
+			end
+
+			tbl9 = tbl10
+		end
+
+		local function fn22()
+			local tbl10 = {}
+
+			for _, item in ipairs(tbl9) do
+				if item.Parent then
+					local humanoid = item:FindFirstChildOfClass("Humanoid")
+					local humanoidRootPart = item:FindFirstChild("HumanoidRootPart")
+
+					if humanoid and humanoidRootPart and humanoid.Health > 0 then
+						tbl10[#tbl10 + 1] = { char = item, hum = humanoid, hrp = humanoidRootPart }
+					end
+				end
+			end
+
+			return tbl10
+		end
+
+		local function fn23()
+			local position = fn3()
+			position = position and position.Position
+			local tbl10 = {}
+			local tbl11 = {}
+
+			if tbl2.espSurvivor or tbl2.espKiller or tbl2.nameTags or tbl2.distLabels then
+				for _, item in ipairs(fn19()) do
+					local magnitude
+
+					if position then
+						magnitude = (item.hrp.Position - position).Magnitude or 0
+					else
+						magnitude = 0
+					end
+
+					if magnitude <= tbl2.espMaxDist then
+						if item.isKiller and tbl2.espKiller then
+							tbl10[item.char] = item.color
+						elseif not item.isKiller and tbl2.espSurvivor then
+							tbl10[item.char] = item.color
+						end
+
+						if tbl2.nameTags or tbl2.distLabels then
+							local head = item.char:FindFirstChild("Head") or item.hrp
+							local str = ""
+
+							if tbl2.nameTags then
+								if item.player then
+									str = item.player.Name
+
+									if not str then
+										if item.isKiller then
+											str = "KILLER"
+										else
+											str = item.char.Name
+										end
+									end
+								elseif item.isKiller then
+									str = "KILLER"
+								else
+									str = item.char.Name
+								end
+							end
+
+							if tbl2.distLabels then
+								local str2
+
+								if str ~= "" then
+									str2 = "  "
+								else
+									str2 = ""
+								end
+
+								str ..= str2 .. ("[%dm]"):format(math.floor(magnitude))
+							end
+
+							if item.hum and item.hum.Health <= 50 then
+								str ..= " LOW"
+							end
+
+							tbl11[head] = { color = item.color, text = str }
+						end
+					end
+				end
+			end
+
+			fn5()
+
+			if tbl2.espSCP then
+				for _, item in ipairs(fn22()) do
+					local magnitude
+
+					if position then
+						magnitude = (item.hrp.Position - position).Magnitude or 0
+					else
+						magnitude = 0
+					end
+
+					if magnitude <= tbl2.espMaxDist then
+						tbl10[item.char] = tbl2.colSCP
+
+						if tbl2.nameTags or tbl2.distLabels then
+							local head = item.char:FindFirstChild("Head") or item.hrp
+							local str = "SCP"
+
+							if tbl2.distLabels then
+								str = "SCP" .. ("  [%dm]"):format(math.floor(magnitude))
+							end
+
+							tbl11[head] = { color = tbl2.colSCP, text = str }
+						end
+					end
+				end
+			end
+
+			for k, value in pairs(tbl10) do
+				fn20(k, value)
+			end
+
+			for k, value in pairs(tbl11) do
+				fn21(k, value.color).label.Text = value.text
+			end
+
+			for k, value in pairs(tbl3) do
+				local v = tbl10[k]
+				local flag = not v
+
+				if v then
+					if k.Parent then
+						continue
+					end
+				elseif not flag then
+					continue
+				end
+
+				value:Destroy()
+				tbl3[k] = nil
+			end
+
+			for k, value in pairs(tbl4) do
+				local v = tbl11[k]
+				local flag = not v
+
+				if v then
+					if k.Parent then
+						continue
+					end
+				elseif not flag then
+					continue
+				end
+
+				value.gui:Destroy()
+				tbl4[k] = nil
+			end
+		end
+
+		tbl5 = {}
+
+		local function fn24(key)
+			local v = tbl5[key]
+			if v then
+				return v
+			end
+			local tbl10 = { parts = {}, conts = {} }
+			tbl5[key] = tbl10
+			return tbl10
+		end
+
+		fn11 = function(key)
+			local v = tbl5[key]
+
+			if v then
+				for _, part in pairs(v.parts) do
+					pcall(function()
+						part.gui:Destroy()
+					end)
+				end
+
+				for _, cont in pairs(v.conts) do
+					pcall(function()
+						cont:Destroy()
+					end)
+				end
+
+				tbl5[key] = nil
+			end
+		end
+
+		local function fn25(item)
+			local parent = item.Parent
+			if parent and parent:IsA("Model") then
+				return parent
+			end
+			return item
+		end
+
+		local function fn26(key, arg, textColor3, callback, arg2, arg3)
+			if arg then
+				local v = fn24(key)
+				local position = fn3()
+				position = position and position.Position
+				local tbl10 = {}
+
+				for _, item in ipairs(CollectionService:GetTagged(key)) do
+					if item:IsA("BasePart") and item.Parent then
+						local v2 = fn25(item)
+						if CollectionService:HasTag(v2, "Blocked") then
+							continue
+						end
+						local flag = v2:GetAttribute("Regressing") == true
+
+						if flag or not arg3 then
+							if flag then
+								continue
+							end
+						elseif not arg3(v2) then
+							continue
+						end
+
+						local magnitude
+
+						if position then
+							magnitude = (item.Position - position).Magnitude or 0
+						else
+							magnitude = 0
+						end
+
+						local v3 = tbl10[v2]
+
+						if v3 then
+							if magnitude < v3.dist then
+								tbl10[v2] = { part = item, dist = magnitude }
+							end
+						else
+							tbl10[v2] = { part = item, dist = magnitude }
+						end
+					end
+				end
+
+				local tbl11 = {}
+				local tbl12 = {}
+
+				if arg2 then
+					local v2
+					local v3
+
+					for k, value in pairs(tbl10) do
+						if v2 then
+							if value.dist < v2.dist then
+								v2 = value
+								v3 = k
+							end
+						else
+							v2 = value
+							v3 = k
+						end
+					end
+
+					if v3 and v2.dist <= tbl2.espMaxDist then
+						tbl11[v2.part] = { owner = v3, dist = v2.dist }
+
+						if v3:IsA("Model") then
+							tbl12[v3] = true
+						end
+					end
+				else
+					for k, value in pairs(tbl10) do
+						if value.dist <= tbl2.espMaxDist then
+							tbl11[value.part] = { owner = k, dist = value.dist }
+
+							if k:IsA("Model") then
+								tbl12[k] = true
+							end
+						end
+					end
+				end
+
+				for k, value in pairs(tbl11) do
+					local tbl13 = v.parts[k]
+
+					if not tbl13 then
+						local billboardGui = Instance.new("BillboardGui")
+						billboardGui.Size = UDim2.new(0, 170, 0, 36)
+						billboardGui.StudsOffset = Vector3.new(0, 2.6, 0)
+						billboardGui.AlwaysOnTop = true
+						billboardGui.MaxDistance = 10000
+						billboardGui.Adornee = k
+						billboardGui.Parent = folder
+						local textLabel = Instance.new("TextLabel")
+						textLabel.BackgroundTransparency = 1
+						textLabel.Size = UDim2.new(1, 0, 1, 0)
+						textLabel.Font = Enum.Font.GothamSemibold
+						textLabel.TextSize = 14
+						textLabel.TextStrokeTransparency = 0.4
+						textLabel.Parent = billboardGui
+						tbl13 = { gui = billboardGui, label = textLabel }
+						v.parts[k] = tbl13
+					end
+
+					tbl13.label.TextColor3 = textColor3
+					tbl13.label.Text = callback(k, value.dist)
+				end
+
+				for k in pairs(tbl12) do
+					local highlight = v.conts[k]
+
+					if not highlight then
+						highlight = Instance.new("Highlight")
+						highlight.FillTransparency = 0.7
+						highlight.OutlineTransparency = 0
+						highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+						highlight.Adornee = k
+						highlight.Parent = folder
+						v.conts[k] = highlight
+					end
+
+					highlight.FillColor = textColor3
+					highlight.OutlineColor = textColor3
+				end
+
+				for k, part in pairs(v.parts) do
+					local v2 = tbl11[k]
+					local flag = not v2
+
+					if v2 then
+						if k.Parent then
+							continue
+						end
+					elseif not flag then
+						continue
+					end
+
+					part.gui:Destroy()
+					v.parts[k] = nil
+				end
+
+				for k, cont in pairs(v.conts) do
+					local v2 = tbl12[k]
+					local flag = not v2
+
+					if v2 then
+						if k.Parent then
+							continue
+						end
+					elseif not flag then
+						continue
+					end
+
+					cont:Destroy()
+					v.conts[k] = nil
+				end
+
+				return
+			end
+
+			fn11(key)
+		end
+
+		local function fn27(arg, arg2)
+			local parent = arg.Parent
+			local n3, str
+
+			if parent then
+				local v = parent
+				n3 = parent.GetAttribute(v, "RepairProgress") or 0
+				str = "GEN %d%%  [%dm]"
+				local v2 = v
+			else
+				n3 = 0
+				str = "GEN %d%%  [%dm]"
+			end
+
+			return ("GEN %d%%  [%dm]").format(str, math.floor(n3), math.floor(arg2))
+		end
+
+		local function fn28(arg, arg2)
+			return ("HOOK  [%dm]"):format(math.floor(arg2))
+		end
+
+		local function fn29(arg, arg2)
+			return ("PALLET  [%dm]"):format(math.floor(arg2))
+		end
+
+		local function fn30(arg, arg2)
+			return ("PALLET ▼ down  [%dm]"):format(math.floor(arg2))
+		end
+
+		local function fn31(arg, arg2)
+			return ("WINDOW  [%dm]"):format(math.floor(arg2))
+		end
+
+		local function fn32(arg, arg2)
+			return ("EXIT  [%dm]"):format(math.floor(arg2))
+		end
+
+		local function fn33(arg)
+			return (arg:GetAttribute("RepairProgress") or 0) < 100
+		end
+
+		local n3 = 0
+		local n4 = 0
+
+		RunService.RenderStepped:Connect(function(deltaTime)
+			n4 += deltaTime
+
+			if n4 >= 1 then
+				n4 = 0
+
+				if tbl2.espSCP then
+					fn10()
+				end
+			end
+
+			n3 += deltaTime
+			if n3 < 0.12 then
+				return
+			end
+			n3 = 0
+			fn23()
+			fn26("GeneratorPoint", tbl2.espGen, tbl2.colGen, fn27, false, fn33)
+			fn26("HookPoint", tbl2.espHook, tbl2.colHook, fn28, tbl2.nearestHookOnly)
+			fn26("PalletPoint", tbl2.espPallet, tbl2.colPallet, fn29, false)
+			fn26("PalletPointSlide", tbl2.espPallet, tbl2.colPallet, fn30, false)
+			fn26("VaultPoint", tbl2.espWindow, tbl2.colWindow, fn31, false)
+			fn26("ExitPoint", tbl2.espGate, tbl2.colGate, fn32, false)
+		end)
+
+		connection = nil
+
+		fn12 = function()
+			if tbl2.removeFog then
+				Lighting.FogEnd = 1000000
+				Lighting.FogStart = 1000000
+				local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+
+				if atmosphere then
+					atmosphere.Density = 0
+					atmosphere.Haze = 0
+				end
+
+				for _, child in ipairs(Lighting:GetChildren()) do
+					if child:IsA("ColorCorrectionEffect") and child.Brightness < -0.1 then
+						child.Brightness = math.max(child.Brightness, -0.1)
+					end
+				end
+
+				if not connection then
+					connection = RunService.Heartbeat:Connect(function()
+						if tbl2.removeFog then
+							Lighting.FogEnd = 1000000
+						end
+					end)
+				end
+			elseif connection then
+				connection:Disconnect()
+				connection = nil
+			end
+		end
+
+		local tbl10
+
+		local function fn34()
+			if tbl10 then
+				return
+			end
+
+			tbl10 = {
+				Brightness = Lighting.Brightness,
+				ClockTime = Lighting.ClockTime,
+				FogEnd = Lighting.FogEnd,
+				GlobalShadows = Lighting.GlobalShadows,
+				OutdoorAmbient = Lighting.OutdoorAmbient,
+			}
+		end
+
+		fn13 = function()
+			if tbl10 then
+				for k, value in pairs(tbl10) do
+					pcall(function()
+						Lighting[k] = value
+					end)
+				end
+
+				tbl10 = nil
+
+				if tbl2.removeFog then
+					fn12()
+				end
+			end
+		end
+
+		fn14 = function()
+			if tbl2.fullbright then
+				fn34()
+				Lighting.Brightness = 2
+				Lighting.ClockTime = 14
+				Lighting.FogEnd = 100000
+				Lighting.GlobalShadows = false
+				Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+				return
+			end
+
+			fn13()
+		end
+
+		RunService.RenderStepped:Connect(function()
+			if tbl2.fullbright then
+				fn14()
+			end
+
+			if tbl2.customFOV then
+				currentCamera.FieldOfView = tbl2.fovValue
+			end
+		end)
+
+		local atmosphere
+		local flag = false
+		local tbl11
+
+		local function fn35()
+			if atmosphere and atmosphere.Parent then
+				return atmosphere
+			end
+			atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+
+			if not atmosphere then
+				atmosphere = Instance.new("Atmosphere")
+				atmosphere.Name = "VD_Atmo"
+				atmosphere.Density = 0.34
+				atmosphere.Parent = Lighting
+				flag = true
+			end
+
+			return atmosphere
+		end
+
+		local function fn36()
+			if tbl11 then
+				return
+			end
+			local v = fn35()
+
+			tbl11 = {
+				fog = Lighting.FogColor,
+				clock = Lighting.ClockTime,
+				atmoColor = v.Color,
+				atmoDecay = v.Decay,
+				atmoDensity = v.Density,
+			}
+		end
+
+		fn15 = function(color)
+			fn36()
+			local v = fn35()
+			v.Color = color
+			v.Decay = color
+
+			if v.Density < 0.25 then
+				v.Density = 0.34
+			end
+
+			Lighting.FogColor = color
+		end
+
+		fn16 = function()
+			if tbl11 then
+				pcall(function()
+					Lighting.FogColor = tbl11.fog
+					Lighting.ClockTime = tbl11.clock
+
+					if flag then
+						local vdAtmo = Lighting:FindFirstChild("VD_Atmo")
+
+						if vdAtmo then
+							vdAtmo:Destroy()
+						end
+					elseif atmosphere then
+						atmosphere.Color = tbl11.atmoColor
+						atmosphere.Decay = tbl11.atmoDecay
+						atmosphere.Density = tbl11.atmoDensity
+					end
+				end)
+
+				atmosphere = nil
+				flag = false
+				tbl11 = nil
+			end
+		end
+
+		n = 0
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if tbl2.skyOn then
+				if tbl2.skyRGB then
+					n = (n + deltaTime * 0.12 * tbl2.skyRGBSpeed) % 1
+					fn15(Color3.fromHSV(n, 0.85, 1))
+					return
+				end
+
+				fn15(tbl2.skyColor)
+				return
+			end
+
+			if tbl11 then
+				fn16()
+			end
+		end)
+
+		tbl6 = {}
+		local n5 = 0
+		local n6 = 0
+
+		if Drawing then
+			for i = 1, 8 do
+				local ok, result = pcall(function()
+					return Drawing.new("Line")
+				end)
+
+				if ok and result then
+					result.Thickness = 2
+					result.Transparency = 1
+					result.Visible = false
+					tbl6[i] = result
+				end
+			end
+		end
+
+		local function fn37()
+			for _, item in ipairs(tbl6) do
+				item.Visible = false
+			end
+		end
+
+		local function fn38(vector2, arg, arg2, arg3)
+			local v = math.cos(arg3)
+			local v2 = math.sin(arg3)
+			return Vector2.new(vector2.X + (arg * v - arg2 * v2), vector2.Y + (arg * v2 + arg2 * v))
+		end
+
+		local function fn39(key, vector2, arg, arg2, arg3, arg4, arg5, color, thickness)
+			local v = tbl6[key]
+
+			if v then
+				v.From = fn38(vector2, arg, arg2, arg5)
+				v.To = fn38(vector2, arg3, arg4, arg5)
+				v.Color = color
+				v.Thickness = thickness
+				v.Visible = true
+			end
+		end
+
+		RunService.RenderStepped:Connect(function(deltaTime)
+			if #tbl6 ~= 0 then
+				if tbl2.crossOn then
+					local crossColor = tbl2.crossColor
+
+					if tbl2.crossRGB then
+						n5 = (n5 + deltaTime * 0.25 * tbl2.crossRGBSpeed) % 1
+						crossColor = Color3.fromHSV(n5, 1, 1)
+					end
+
+					n6 = (n6 + deltaTime * math.rad(tbl2.crossRotSpeed)) % 6.2831853071795862
+					local vector2 = Vector2.new(currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2)
+					local crossRadius = tbl2.crossRadius
+					local crossThick = tbl2.crossThick
+					fn37()
+
+					if tbl2.crossMode ~= "Swastika" then
+						local n7 = crossRadius * 0.28
+						fn39(1, vector2, n7, 0, crossRadius, 0, n6, crossColor, crossThick)
+						fn39(2, vector2, -n7, 0, -crossRadius, 0, n6, crossColor, crossThick)
+						fn39(3, vector2, 0, n7, 0, crossRadius, n6, crossColor, crossThick)
+						fn39(4, vector2, 0, -n7, 0, -crossRadius, n6, crossColor, crossThick)
+						return
+					end
+
+					local n7 = 1
+
+					for _, item in ipairs({ 0, 1.5707963267948966, 3.1415926535897931, 4.7123889803846897 }) do
+						local n8 = n6 + item
+						local n9 = math.cos(n8) * crossRadius
+						local n10 = math.sin(n8) * crossRadius
+						fn39(n7, vector2, 0, 0, n9, n10, 0, crossColor, crossThick)
+						local n11 = n7 + 1
+						local n12 = n8 + 1.5707963267948966
+						fn39(n11, vector2, n9, n10, n9 + math.cos(n12) * crossRadius, n10 + math.sin(n12) * crossRadius, 0, crossColor, crossThick)
+						n7 = n11 + 1
+					end
+
+					return
+				end
+
+				fn37()
+			end
+		end)
+
+		local function fn40()
+			local tbl12 = {}
+			local char = fn5()
+			local tbl13 = {}
+
+			for _, player in ipairs(Players:GetPlayers()) do
+				if player ~= localPlayer then
+					local character = player.Character
+
+					if character then
+						local humanoid = character:FindFirstChildOfClass("Humanoid")
+						local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+
+						if humanoid and humanoidRootPart and humanoid.Health > 0 then
+							tbl13[character] = true
+							local n7 = #tbl12 + 1
+							local tbl14 = { char = character, hrp = humanoidRootPart }
+							local colKill
+
+							if character == char then
+								colKill = tbl2.colKill or tbl2.colSurv
+							else
+								colKill = tbl2.colSurv
+								tbl14.color = colKill
+								tbl12[n7] = tbl14
+								continue
+							end
+
+							tbl14.color = colKill
+							tbl12[n7] = tbl14
+						end
+					end
+				end
+			end
+
+			if char and char ~= fn2() and not tbl13[char] then
+				local humanoid = char:FindFirstChildOfClass("Humanoid")
+				local humanoidRootPart = char:FindFirstChild("HumanoidRootPart")
+
+				if humanoidRootPart and (not humanoid or humanoid.Health > 0) then
+					tbl13[char] = true
+					tbl12[#tbl12 + 1] = { char = char, hrp = humanoidRootPart, color = tbl2.colKill }
+				end
+			end
+
+			for _, item in ipairs(fn22()) do
+				tbl12[#tbl12 + 1] = { char = item.char, hrp = item.hrp, color = tbl2.colSCP }
+			end
+
+			return tbl12
+		end
+
+		local function fn41(arg)
+			local v, v2 = currentCamera:WorldToViewportPoint(arg)
+			return Vector2.new(v.X, v.Y), v2
+		end
+
+		local function fn42(arg)
+			local n7 = math.clamp(arg, 0, 1)
+			return Color3.new(1 - n7, n7, 0)
+		end
+
+		local function fn43(hrp)
+			return hrp.Position - Vector3.new(0, 2.8, 0)
+		end
+
+		tbl7 = {}
+		tbl8 = {}
+
+		local function fn44(arg, key, key2, arg2)
+			local v = arg[key]
+			if v then
+				return v
+			end
+
+			local ok, result = pcall(function()
+				return Drawing.new(key2)
+			end)
+
+			if ok then
+				if result then
+					result.Transparency = 1
+					result.Visible = false
+
+					if arg2 then
+						arg2(result)
+					end
+
+					arg[key] = result
+					return result
+				end
+
+				return nil
+			end
+
+			return nil
+		end
+
+		local function fn45(arg, arg2)
+			for i = arg2, #arg do
+				arg[i].Visible = false
+			end
+		end
+
+		local tbl12 = {}
+		local n7 = 72
+		local n8 = 0
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if tbl2.movePath then
+				n8 += deltaTime
+
+				if not (n8 < 0.06) then
+					n8 = 0
+					local tbl13 = {}
+
+					for _, item in ipairs(fn40()) do
+						tbl13[item.char] = true
+						local tbl14 = tbl12[item.char]
+
+						if not tbl14 then
+							tbl14 = { pts = {} }
+							tbl12[item.char] = tbl14
+						end
+
+						local pts = tbl14.pts
+						local v = pts[#pts]
+						local v2 = fn43(item.hrp)
+						local flag2 = not v
+
+						if v then
+							if not ((v2 - v).Magnitude > 0.75) then
+								continue
+							end
+						elseif not flag2 then
+							continue
+						end
+
+						pts[#pts + 1] = v2
+
+						if n7 < #pts then
+							table.remove(pts, 1)
+						end
+					end
+
+					for k in pairs(tbl12) do
+						if not tbl13[k] then
+							tbl12[k] = nil
+						end
+					end
+
+					return
+				end
+
+				return
+			end
+
+			if next(tbl12) then
+				tbl12 = {}
+			end
+		end)
+
+		local tbl13 = {}
+
+		local function fn46(arg, color)
+			local humanoidRootPart = arg:FindFirstChild("HumanoidRootPart")
+
+			if humanoidRootPart then
+				local tbl14 = tbl13[arg]
+
+				if not (tbl14 and tbl14.trail.Parent) then
+					local attachment = Instance.new("Attachment")
+					attachment.Name = "VD_TrailTop"
+					attachment.Position = Vector3.new(0, 1.35, 0)
+					attachment.Parent = humanoidRootPart
+					local attachment2 = Instance.new("Attachment")
+					attachment2.Name = "VD_TrailBot"
+					attachment2.Position = Vector3.new(0, -1.75, 0)
+					attachment2.Parent = humanoidRootPart
+					local trail = Instance.new("Trail")
+					trail.Name = "VD_Trail"
+					trail.Attachment0 = attachment
+					trail.Attachment1 = attachment2
+					trail.FaceCamera = true
+					trail.LightEmission = 0.65
+					trail.LightInfluence = 0
+					trail.MinLength = 0.08
+
+					trail.WidthScale = NumberSequence.new({
+						NumberSequenceKeypoint.new(0, 1.45),
+						NumberSequenceKeypoint.new(0.35, 1.05),
+						NumberSequenceKeypoint.new(1, 0),
+					})
+
+					trail.Transparency = NumberSequence.new({
+						NumberSequenceKeypoint.new(0, 0.05),
+						NumberSequenceKeypoint.new(0.7, 0.35),
+						NumberSequenceKeypoint.new(1, 1),
+					})
+
+					trail.Parent = humanoidRootPart
+					tbl14 = { trail = trail, a0 = attachment, a1 = attachment2 }
+					tbl13[arg] = tbl14
+				end
+
+				tbl14.trail.Lifetime = tbl2.trailTime
+
+				tbl14.trail.Color = ColorSequence.new({
+					ColorSequenceKeypoint.new(0, color:Lerp(Color3.new(1, 1, 1), 0.25)),
+					ColorSequenceKeypoint.new(1, color),
+				})
+
+				tbl14.trail.Enabled = true
+			end
+		end
+
+		local function fn47(k)
+			local v = tbl13[k]
+			if not v then
+				return
+			end
+
+			pcall(function()
+				v.trail:Destroy()
+				v.a0:Destroy()
+				v.a1:Destroy()
+			end)
+
+			tbl13[k] = nil
+		end
+
+		fn17 = function()
+			for k in pairs(tbl13) do
+				fn47(k)
+			end
+		end
+
+		n2 = 0
+		local n9 = 0
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if tbl2.trailOn or tbl2.trailSelf then
+				if tbl2.trailRGB then
+					n9 = (n9 + deltaTime * 0.15 * tbl2.trailRGBSpeed) % 1
+				end
+
+				n2 += deltaTime
+
+				if not (n2 < 0.08) then
+					n2 = 0
+					local tbl14 = {}
+
+					if tbl2.trailOn then
+						local color
+
+						if tbl2.trailRGB then
+							color = Color3.fromHSV(n9, 0.9, 1) or tbl2.trailColOther
+						else
+							color = tbl2.trailColOther
+						end
+
+						for _, item in ipairs(fn40()) do
+							tbl14[item.char] = true
+							fn46(item.char, color)
+						end
+					end
+
+					if tbl2.trailSelf then
+						local v = fn2()
+
+						if v and v:FindFirstChild("HumanoidRootPart") then
+							tbl14[v] = true
+							local color
+
+							if tbl2.trailRGB then
+								color = Color3.fromHSV((n9 + 0.33) % 1, 0.9, 1) or tbl2.trailColSelf
+							else
+								color = tbl2.trailColSelf
+							end
+
+							fn46(v, color)
+						end
+					end
+
+					for k in pairs(tbl13) do
+						if not tbl14[k] then
+							fn47(k)
+						end
+					end
+
+					return
+				end
+
+				return
+			end
+
+			if next(tbl13) then
+				fn17()
+			end
+		end)
+
+		RunService.RenderStepped:Connect(function()
+			if Drawing then
+				local position = fn3()
+				position = position and position.Position
+				local count = 0
+
+				if tbl2.boxEsp then
+					for _, item in ipairs(fn40()) do
+						local head = item.char:FindFirstChild("Head")
+						local position2
+
+						if head then
+							position2 = head.Position or item.hrp.Position
+						else
+							position2 = item.hrp.Position
+						end
+
+						local n10 = item.hrp.Position - Vector3.new(0, 3.2, 0)
+						local v, v2 = fn41(position2 + Vector3.new(0, 0.6, 0))
+						local v3, v4 = fn41(n10)
+
+						if v2 or v4 then
+							local n11 = math.max(math.abs(v.Y - v3.Y), 6)
+							local n12 = n11 * 0.5
+							local n13 = (v.X + v3.X) / 2
+							local n14 = math.min(v.Y, v3.Y)
+
+							if tbl2.boxEsp then
+								count += 1
+
+								local square = fn44(tbl7, count, "Square", function(square)
+									square.Filled = false
+								end)
+
+								if square then
+									square.Position = Vector2.new(n13 - n12 / 2, n14)
+									square.Size = Vector2.new(n12, n11)
+									square.Color = item.color
+									square.Thickness = tbl2.boxThick
+									square.Visible = true
+								end
+							end
+						end
+					end
+				end
+
+				local count2 = 0
+
+				if tbl2.movePath and position then
+					for _, value in pairs(tbl12) do
+						local pts = value.pts
+
+						for i = 2, #pts do
+							local v = pts[i - 1]
+							local v2 = pts[i]
+							local n10 = math.clamp(math.ceil((v2 - v).Magnitude / 2.5), 1, 5)
+
+							for i2 = 1, n10 do
+								local n11 = i2 / n10
+								local v3 = v:Lerp(v2, (i2 - 1) / n10)
+								local v4 = v:Lerp(v2, n11)
+								local from, v5 = fn41(v3)
+								local to, v6 = fn41(v4)
+
+								if v5 and v6 then
+									local n12 = (i - 2 + n11) / math.max(#pts - 1, 1)
+									count2 += 1
+									local line = fn44(tbl8, count2, "Line")
+
+									if line then
+										line.From = from
+										line.To = to
+										line.Color = fn42(n12)
+										line.Thickness = math.max(1, tbl2.movePathThick * (0.55 + n12 * 0.65))
+										line.Transparency = 0.35 + n12 * 0.65
+										line.Visible = true
+									end
+								end
+							end
+						end
+					end
+				end
+
+				fn45(tbl7, count + 1)
+				fn45(tbl8, count2 + 1)
+			end
+		end)
+	end
+
+	do
+		local function fn18()
+			fn(tbl.BasicAttack)
+			fn(tbl.Lunge)
+		end
+
+		local function fn19()
+			local v = fn3()
+
+			if v then
+				local v2
+				local v3
+
+				for _, item in ipairs(fn9()) do
+					if item.hum.Health <= 50 and not item.char:GetAttribute("IsCarried") and not item.char:GetAttribute("IsHooked") then
+						local magnitude = (item.hrp.Position - v.Position).Magnitude
+
+						if magnitude <= tbl2.killRange then
+							if v2 then
+								if magnitude < v2 then
+									v2 = magnitude
+									v3 = item
+								end
+							else
+								v2 = magnitude
+								v3 = item
+							end
+						end
+					end
+				end
+
+				if v3 then
+					if fn2() and fn2():GetAttribute("IsCarrying") then
+						local huge = math.huge
+						local v4
+
+						for _, item in ipairs(CollectionService:GetTagged("HookPoint")) do
+							if item:IsA("BasePart") then
+								local magnitude = (item.Position - v.Position).Magnitude
+
+								if magnitude < huge then
+									huge = magnitude
+									v4 = item
+								end
+							end
+						end
+
+						if v4 then
+							fn(tbl.HookEvent, v4)
+							return
+						end
+						return
+					end
+
+					fn(tbl.CarrySurvivor, v3.char)
+				end
+			end
+		end
+
+		local function fn20()
+			local v = fn2
+			local v2 = fn2()
+
+			if v2 then
+				if tbl2.noPalletStun then
+					if v2:GetAttribute("IsStunned") then
+						v2:SetAttribute("IsStunned", false)
+					end
+
+					if v2:GetAttribute("Immobile") then
+						v2:SetAttribute("Immobile", false)
+					end
+				end
+
+				if tbl2.antiBlind then
+					if v2:GetAttribute("BlindProgress") then
+						v2:SetAttribute("BlindProgress", 0)
+					end
+
+					if v2:GetAttribute("Blinded") then
+						v2:SetAttribute("Blinded", false)
+					end
+				end
+
+				if tbl2.killNoSlow then
+					local humanoid = fn4()
+
+					if humanoid and humanoid.WalkSpeed < 16 and not v2:GetAttribute("IsStunned") then
+						humanoid.WalkSpeed = 16
+					end
+				end
+			end
+		end
+
+		local n3 = 0
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if fn6() then
+				fn20()
+
+				if tbl2.burstAttack then
+					fn18()
+				end
+
+				if tbl2.autoKill or tbl2.instantKill then
+					n3 += deltaTime
+
+					if tbl2.autoKillDelay <= n3 then
+						n3 = 0
+						local v = fn3()
+
+						if v then
+							local flag
+
+							for _, item in ipairs(fn9()) do
+								if not (item.hum.Health > 50) then
+									flag = nil
+								elseif not ((item.hrp.Position - v.Position).Magnitude <= tbl2.killRange) then
+									flag = nil
+								else
+									flag = true
+									break
+								end
+							end
+
+							if flag then
+								if tbl2.autoKill then
+									fn18()
+								elseif tbl2.instantKill then
+									fn18()
+								end
+							end
+
+							if tbl2.instantKill then
+								fn19()
+							elseif tbl2.autoKill then
+								fn19()
+							end
+						end
+					end
+				end
+			end
+		end)
+	end
+
+	local folder2, fn18
+
+	do
+		local function fn19(...)
+			local v = table.pack(...)
+			local v2 = ipairs
+			local tbl9 = {}
+			table.move(v, 1, v.n, 1, tbl9)
+			local v3
+			local parent
+
+			for _, value in v2(tbl9) do
+				if typeof(value) == "Instance" then
+					if value:IsA("BasePart") then
+						if CollectionService:HasTag(value, "GeneratorPoint") then
+							parent = value.Parent
+							v3 = value
+						else
+							if value.Name:sub(1, 14) == "GeneratorPoint" then
+								parent = value.Parent
+								v3 = value
+								continue
+							end
+
+							if value:IsA("Model") and not parent then
+								parent = value
+							end
+						end
+					elseif value:IsA("Model") and not parent then
+						parent = value
+					end
+				end
+			end
+
+			return parent, v3
+		end
+
+		local function fn20()
+			local v = fn3()
+
+			if v then
+				local v2
+				local v3
+
+				for _, item in ipairs(CollectionService:GetTagged("GeneratorPoint")) do
+					if item:IsA("BasePart") then
+						local magnitude = (item.Position - v.Position).Magnitude
+
+						if v2 then
+							if magnitude < v2 then
+								v2 = magnitude
+								v3 = item
+							end
+						else
+							v2 = magnitude
+							v3 = item
+						end
+					end
+				end
+
+				return v3
+			end
+
+			return nil
+		end
+
+		local v
+		local flag = false
+
+		local function fn21()
+			local playerGui = localPlayer:FindFirstChild("PlayerGui")
+
+			if playerGui then
+				local skillCheckPromptGui = playerGui:FindFirstChild("SkillCheckPromptGui")
+
+				if skillCheckPromptGui then
+					local check = skillCheckPromptGui:FindFirstChild("Check")
+
+					if check then
+						if check.Visible then
+							return check, check:FindFirstChild("Line"), check:FindFirstChild("Goal")
+						end
+						return nil
+					end
+				end
+			end
+
+			return nil
+		end
+
+		local function fn22(arg, arg2, arg3)
+			arg = arg or fn2()
+			local v2 = arg2 or fn3()
+
+			if arg3 then
+				fn(tbl.RepairEvent, arg3, false)
+			else
+				arg3 = v
+
+				if v then
+					fn(tbl.RepairEvent, arg3, false)
+				else
+					arg3 = fn20()
+
+					if arg3 then
+						fn(tbl.RepairEvent, arg3, false)
+					end
+				end
+			end
+
+			if tbl.HealEvent and arg then
+				if v2 then
+					fn(tbl.HealEvent, v2, false)
+
+					if v2.Anchored then
+						v2.Anchored = false
+					end
+
+					pcall(function()
+						CollectionService:RemoveTag(v2, "doing action")
+					end)
+				end
+			elseif v2 then
+				if v2.Anchored then
+					v2.Anchored = false
+				end
+
+				pcall(function()
+					CollectionService:RemoveTag(v2, "doing action")
+				end)
+			end
+
+			if arg then
+				arg:SetAttribute("isRepairing", false)
+				arg:SetAttribute("isHealing", false)
+				local checkInterractable = arg:FindFirstChild("CheckInterractable")
+
+				if checkInterractable then
+					checkInterractable:SetAttribute("isRepairing", false)
+					checkInterractable:SetAttribute("isHealing", false)
+				end
+
+				local humanoid = arg:FindFirstChildOfClass("Humanoid")
+
+				if humanoid then
+					humanoid.AutoRotate = true
+				end
+			end
+
+			local playerGui = localPlayer:FindFirstChild("PlayerGui")
+
+			if playerGui then
+				local progressPromptGui = playerGui:FindFirstChild("ProgressPromptGui")
+
+				if progressPromptGui then
+					local frame = progressPromptGui:FindFirstChild("Frame")
+
+					if frame then
+						frame.Visible = false
+					end
+				end
+			end
+		end
+
+		local function fn23(arg, arg2, arg3)
+			if arg3 then
+				local parent = arg2 or arg3.Parent
+
+				if parent then
+					pcall(function()
+						arg:FireServer("success", 1, parent, arg3)
+					end)
+
+					return
+				end
+			end
+
+			pcall(function()
+				arg:FireServer("success", 1)
+			end)
+		end
+
+		local function fn24(arg)
+			local now = os.clock()
+			local guiObject
+
+			while true do
+				local v2, v3
+				guiObject, v2, v3 = fn21()
+
+				if guiObject and v2 and v3 then
+					local n3 = v2.Rotation % 360
+					local n4 = (102 + v3.Rotation) % 360
+					local n5 = (159 + v3.Rotation) % 360
+
+					if not (n4 <= n5) then
+						if n4 <= n3 or n3 <= n5 then
+							break
+						end
+					elseif n3 >= n4 and n3 <= n5 then
+						break
+					end
+				end
+
+				RunService.Heartbeat:Wait()
+				local n3 = os.clock() - now
+
+				if arg then
+					if not (arg < n3) then
+						continue
+					end
+					return false
+				end
+
+				if not (n3 > 1.6) then
+					continue
+				end
+				return false
+			end
+
+			local absolutePosition = guiObject.AbsolutePosition
+			local absoluteSize = guiObject.AbsoluteSize
+			local n3 = absolutePosition.X + absoluteSize.X * 0.5
+			local n4 = absolutePosition.Y + absoluteSize.Y * 0.5
+
+			pcall(function()
+				VirtualInputManager:SendMouseButtonEvent(n3, n4, 0, true, game, 0)
+				task.wait()
+				VirtualInputManager:SendMouseButtonEvent(n3, n4, 0, false, game, 0)
+			end)
+
+			return true
+		end
+
+		if tbl.GenSkillEvent and tbl.GenSkillResult then
+			tbl.GenSkillEvent.OnClientEvent:Connect(function(...)
+				if tbl2.autoPerfect and fn8() then
+					local parent, v2 = fn19(...)
+					local v3
+
+					if v2 then
+						if parent then
+							v3 = v2 or v
+						else
+							parent = v2.Parent
+							v3 = v2
+							v = v3
+
+							task.spawn(function()
+								if flag then
+									return
+								end
+								flag = true
+
+								if tbl2.autoPerfectMode ~= "Legit" then
+									fn23(tbl.GenSkillResult, parent, v2)
+									flag = false
+									return
+								end
+
+								fn24(1.7)
+								flag = false
+							end)
+
+							return
+						end
+					else
+						v2 = fn20()
+
+						if v2 then
+							parent = v2.Parent
+
+							if parent then
+								if v2 then
+									v3 = v2
+									v = v3
+
+									task.spawn(function()
+										if flag then
+											return
+										end
+										flag = true
+
+										if tbl2.autoPerfectMode ~= "Legit" then
+											fn23(tbl.GenSkillResult, parent, v2)
+											flag = false
+											return
+										end
+
+										fn24(1.7)
+										flag = false
+									end)
+
+									return
+								end
+
+								v3 = v
+							else
+								parent = v2.Parent
+								v3 = v2
+								v = v3
+
+								task.spawn(function()
+									if flag then
+										return
+									end
+									flag = true
+
+									if tbl2.autoPerfectMode ~= "Legit" then
+										fn23(tbl.GenSkillResult, parent, v2)
+										flag = false
+										return
+									end
+
+									fn24(1.7)
+									flag = false
+								end)
+
+								return
+							end
+						else
+							parent = v2
+
+							if v2 then
+								v3 = v2
+								v = v3
+
+								task.spawn(function()
+									if flag then
+										return
+									end
+									flag = true
+
+									if tbl2.autoPerfectMode ~= "Legit" then
+										fn23(tbl.GenSkillResult, parent, v2)
+										flag = false
+										return
+									end
+
+									fn24(1.7)
+									flag = false
+								end)
+
+								return
+							end
+
+							v3 = v
+						end
+					end
+
+					v = v3
+
+					task.spawn(function()
+						if flag then
+							return
+						end
+						flag = true
+
+						if tbl2.autoPerfectMode ~= "Legit" then
+							fn23(tbl.GenSkillResult, parent, v2)
+							flag = false
+							return
+						end
+
+						fn24(1.7)
+						flag = false
+					end)
+				end
+			end)
+		end
+
+		if tbl.HealSkillEvent and tbl.HealSkillResult then
+			tbl.HealSkillEvent.OnClientEvent:Connect(function(...)
+				if tbl2.autoPerfect and fn8() then
+					local v2, v3 = fn19(...)
+
+					task.spawn(function()
+						if flag then
+							return
+						end
+						flag = true
+
+						if tbl2.autoPerfectMode ~= "Legit" then
+							fn23(tbl.HealSkillResult, v3 and v3.Parent, v3)
+							flag = false
+							return
+						end
+
+						fn24(1.7)
+						flag = false
+					end)
+				end
+			end)
+		end
+
+		local function fn25(arg, arg2)
+			fn22(arg, arg2)
+		end
+
+		local n3 = 0
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if not tbl2.autoPerfect then
+				return
+			end
+			n3 += deltaTime
+			if n3 < 0.15 then
+				return
+			end
+			n3 = 0
+			local v2 = fn2
+			local v3 = fn2()
+			local v4 = fn3()
+
+			if v3 and v4 then
+				local checkInterractable = v3:FindFirstChild("CheckInterractable")
+				local attribute = v3:GetAttribute("isRepairing") or checkInterractable and checkInterractable:GetAttribute("isRepairing")
+				local attribute2 = v3:GetAttribute("isHealing") or checkInterractable and checkInterractable:GetAttribute("isHealing")
+				if not attribute and not attribute2 then
+					return
+				end
+				local v5 = v
+
+				if v then
+					if (v4.Position - v5.Position).Magnitude > 13 then
+						fn22(v3, v4, v5)
+					end
+				else
+					v5 = fn20()
+
+					if v5 and (v4.Position - v5.Position).Magnitude > 13 then
+						fn22(v3, v4, v5)
+					end
+				end
+			end
+		end)
+
+		local tbl9 = {
+			AgentRadius = 2.5,
+			AgentHeight = 5,
+			AgentCanJump = false,
+			AgentJumpHeight = 0,
+			AgentMaxSlope = 50,
+			WaypointSpacing = 4,
+		}
+
+		local tbl10 = { 0, 18, -18, 35, -35, 55, -55, 75, -75, 95, -95, 115, -115 }
+
+		local function fn26(arg, item)
+			local v2 = math.rad(item)
+			local v3 = math.cos(v2)
+			local v4 = math.sin(v2)
+			return Vector3.new(arg.X * v3 - arg.Z * v4, 0, arg.X * v4 + arg.Z * v3)
+		end
+
+		local function fn27(arg, arg2)
+			local vector = Vector3.new(arg.X - arg2.X, 0, arg.Z - arg2.Z)
+
+			if vector.Magnitude > 0.1 then
+				local unit = vector.Unit
+				if unit then
+					return unit
+				end
+			end
+
+			return Vector3.new(0, 0, 1)
+		end
+
+		local function fn28()
+			return math.max(tbl2.fleeDist * 3.5, tbl2.panicDist * 1.75, 48)
+		end
+
+		local function fn29(arg, position, arg2, arg3)
+			local v2 = fn27(arg, arg2)
+			local vector = Vector3.new(position.X - arg.X, 0, position.Z - arg.Z)
+			if not (vector.Magnitude <= 0.1) then
+				return vector.Unit:Dot(v2) < (arg3 or 0.05)
+			end
+			return false
+		end
+
+		local function fn30(arg, arg2, arg3, arg4)
+			local raycastParams = RaycastParams.new()
+			raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+			raycastParams.FilterDescendantsInstances = { fn2() }
+			local vector = Vector3.new(-arg2.Z, 0, arg2.X)
+			arg4 = arg4 or 2.25
+			local n4 = vector * arg4
+			local n5 = -vector * arg4
+			local n6 = Vector3.new(0, 1.8, 0) + vector * arg4
+			local n7 = vector * arg4
+
+			for _, item in ipairs({ Vector3.zero, n4, n5, Vector3.new(0, 1.8, 0), n6, Vector3.new(0, 1.8, 0) - n7 }) do
+				if Workspace:Raycast(arg + item, arg2 * arg3, raycastParams) then
+					return false
+				end
+			end
+
+			return true
+		end
+
+		local function fn31(arg, arg2)
+			local v2 = fn27(arg, arg2)
+			local n4 = math.max(tbl2.fleeDist * 2.75, 34)
+			local v3
+			local v4
+
+			for _, item in ipairs(tbl10) do
+				local v5 = fn26(v2, item)
+				local v6 = v5:Dot(v2)
+
+				if v6 > 0.05 then
+					local flag2 = fn30(arg, v5, math.min(n4, 22), 2.4)
+					local n5 = (arg + v5 * n4 - arg2).Magnitude + v6 * 12
+					local n6
+
+					if flag2 then
+						n6 = 25
+					else
+						n6 = -35
+					end
+
+					local n7 = n5 + n6
+
+					if flag2 then
+						flag2 = not v3
+
+						if v3 then
+							if n7 > v3 then
+								v3 = n7
+								v4 = v5
+							elseif not v4 and v3 < n7 then
+								v3 = n7
+								v4 = v5
+							end
+						else
+							if flag2 then
+								v3 = n7
+								v4 = v5
+								continue
+							end
+
+							if not v4 then
+								v3 = n7
+								v4 = v5
+							end
+						end
+					elseif not v4 then
+						if v3 then
+							if v3 < n7 then
+								v3 = n7
+								v4 = v5
+							end
+						else
+							v3 = n7
+							v4 = v5
+						end
+					end
+				end
+			end
+
+			return arg + (v4 or v2) * n4
+		end
+
+		folder2 = Instance.new("Folder")
+		folder2.Name = "VD_DodgePath"
+		folder2.Parent = Workspace
+		local tbl11 = {}
+
+		fn18 = function()
+			for _, item in ipairs(tbl11) do
+				pcall(function()
+					item.beam:Destroy()
+					item.a0:Destroy()
+					item.a1:Destroy()
+					item.p0:Destroy()
+					item.p1:Destroy()
+				end)
+			end
+
+			table.clear(tbl11)
+		end
+
+		local function fn32(arg, arg2)
+			local v2 = fn18
+			fn18()
+
+			if tbl2.dodgeShowPath and arg then
+				if #arg < 2 then
+					return
+				end
+
+				for i = 2, math.min(#arg, 16) do
+					local part = Instance.new("Part")
+					part.Name = "VD_DodgePathPoint"
+					part.Anchored = true
+					part.CanCollide = false
+					part.CanQuery = false
+					part.CanTouch = false
+					part.Transparency = 1
+					part.Size = Vector3.new(0.1, 0.1, 0.1)
+					part.Position = arg[i - 1] + Vector3.new(0, 0.35, 0)
+					part.Parent = folder2
+					local part2 = Instance.new("Part")
+					part2.Name = "VD_DodgePathPoint"
+					part2.Anchored = true
+					part2.CanCollide = false
+					part2.CanQuery = false
+					part2.CanTouch = false
+					part2.Transparency = 1
+					part2.Size = Vector3.new(0.1, 0.1, 0.1)
+					part2.Position = arg[i] + Vector3.new(0, 0.35, 0)
+					part2.Parent = folder2
+					local attachment = Instance.new("Attachment")
+					attachment.Name = "VD_DodgePathA"
+					attachment.Parent = part
+					local attachment2 = Instance.new("Attachment")
+					attachment2.Name = "VD_DodgePathB"
+					attachment2.Parent = part2
+					local beam = Instance.new("Beam")
+					beam.Name = "VD_DodgePathBeam"
+					beam.Attachment0 = attachment
+					beam.Attachment1 = attachment2
+					beam.FaceCamera = true
+					beam.LightEmission = 0.8
+					beam.LightInfluence = 0
+					beam.Width0 = 0.12
+					beam.Width1 = 0.08
+					beam.Color = ColorSequence.new(arg2 or Color3.fromRGB(0, 255, 120))
+					beam.Transparency = NumberSequence.new(0.18)
+					beam.Parent = folder2
+					tbl11[#tbl11 + 1] = { beam = beam, a0 = attachment, a1 = attachment2, p0 = part, p1 = part2 }
+				end
+			end
+		end
+
+		local function fn33(position2, arg)
+			local tbl12 = { position2 }
+
+			if arg then
+				for i = 2, #arg do
+					tbl12[#tbl12 + 1] = arg[i].Position
+				end
+
+				return tbl12
+			end
+
+			return tbl12
+		end
+
+		local function fn34(position22, arg)
+			local v2 = fn27(position22, arg)
+			local magnitude = (position22 - arg).Magnitude
+			local v3 = fn28()
+			local v4
+			local v5
+
+			for _, item in ipairs(tbl10) do
+				local v6 = fn26(v2, item)
+				if not (v6:Dot(v2) > 0.05) then
+					continue
+				end
+				local n4 = position22 + v6 * v3
+				local path = PathfindingService:CreatePath(tbl9)
+
+				if pcall(function()
+					path:ComputeAsync(position22, n4)
+				end) and path.Status == Enum.PathStatus.Success then
+					local waypoints = path:GetWaypoints()
+
+					if #waypoints > 1 then
+						local position = waypoints[2].Position
+						local position2 = waypoints[#waypoints].Position
+						local flag2 = (position2 - n4).Magnitude <= 4
+						local magnitude2 = (position2 - arg).Magnitude
+						local magnitude3 = (position - arg).Magnitude
+						local v7 = fn29(position22, position, arg, 0.02)
+						local flag3 = not v7
+
+						if not v7 and magnitude - 1 <= magnitude3 and magnitude + math.max(tbl2.fleeDist, 14) <= magnitude2 then
+							local n5 = magnitude2 + (magnitude3 - magnitude) * 3 - (1 - v6:Dot(v2)) * 8
+
+							if v4 then
+								if v4 < n5 then
+									v4 = n5
+									v5 = waypoints
+								end
+							else
+								v4 = n5
+								v5 = waypoints
+							end
+						end
+
+						if item == 0 and flag2 and flag3 and magnitude + v3 * 0.65 <= magnitude2 then
+							return waypoints
+						end
+					end
+				end
+			end
+
+			return v5
+		end
+
+		local v2
+		local n4 = 2
+		local n5 = 0
+		local flag2 = false
+		local position
+		local n6 = 0
+		local n7 = 0
+		local v3
+
+		local function fn35(humanoid)
+			if humanoid then
+				local walkSpeed2 = math.max(tbl2.speedValue or 16, 16)
+
+				if tbl2.speedMethod == "WalkSpeed" and humanoid.WalkSpeed < walkSpeed2 then
+					humanoid.WalkSpeed = walkSpeed2
+				end
+
+				n7 = tick() + 0.35
+			end
+		end
+
+		local function fn36(arg)
+			v3 = arg
+		end
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if tbl2.speedMethod ~= "CFrame" then
+				return
+			end
+
+			if n7 < tick() then
+				return
+			end
+
+			if not v3 then
+				return
+			end
+			local v4 = fn3()
+			local v5 = fn4()
+			if not v4 then
+				return
+			end
+
+			if not v5 then
+				return
+			end
+			local vector = Vector3.new(v3.X - v4.Position.X, 0, v3.Z - v4.Position.Z)
+			if vector.Magnitude < 0.25 then
+				return
+			end
+			v4.CFrame = v4.CFrame + vector.Unit * math.min(math.max(tbl2.speedValue or 16, 16) * deltaTime, vector.Magnitude)
+		end)
+
+		local function fn37(position2, arg, arg2)
+			if flag2 then
+				return
+			end
+
+			if not (tick() < n5) then
+				flag2 = true
+				n5 = tick() + (arg2 or 0.2)
+
+				task.spawn(function()
+					local v4 = fn34(position2, arg)
+					flag2 = false
+
+					if v4 then
+						v2 = v4
+						n4 = 2
+						fn32(fn33(position2, v4), Color3.fromRGB(0, 255, 120))
+						return
+					end
+
+					v2 = nil
+
+					if tbl2.dodgeShowPath then
+						fn32({ position2, fn31(position2, arg) }, Color3.fromRGB(255, 210, 0))
+					end
+				end)
+
+				return
+			end
+		end
+
+		local function fn38(position2)
+			local v4 = fn3()
+			local v5 = fn4()
+
+			if v4 and v5 then
+				fn35(v5)
+
+				if tbl2.dodgePathfind then
+					fn37(v4.Position, position2, 0.18)
+
+					if position then
+						if not ((v4.Position - position).Magnitude < 0.15) then
+							n6 = 0
+						else
+							n6 += 1
+
+							if n6 >= 6 then
+								n6 = 0
+								local v6 = fn31(v4.Position, position2)
+								fn32({ v4.Position, v6 }, Color3.fromRGB(255, 210, 0))
+								fn36(v6)
+								v5:MoveTo(v6)
+								n5 = 0
+							end
+						end
+					end
+
+					position = v4.Position
+
+					if v2 and v2[n4] then
+						local v6 = v2[n4]
+						local vector = Vector3.new(v6.Position.X - v4.Position.X, 0, v6.Position.Z - v4.Position.Z)
+
+						if vector.Magnitude > 0.1 and not fn30(v4.Position, vector.Unit, math.min(vector.Magnitude, 14), 2.4) or fn29(v4.Position, v6.Position, position2, 0) then
+							v2 = nil
+							n5 = 0
+							local v7 = fn31(v4.Position, position2)
+							fn32({ v4.Position, v7 }, Color3.fromRGB(255, 210, 0))
+							fn36(v7)
+							v5:MoveTo(v7)
+							return
+						end
+
+						fn36(v6.Position)
+						v5:MoveTo(v6.Position)
+
+						if (Vector3.new(v6.Position.X, v4.Position.Y, v6.Position.Z) - v4.Position).Magnitude < 3.5 then
+							n4 += 1
+
+							if n4 > #v2 then
+								n5 = 0
+							end
+
+							return
+						end
+					elseif Vector3.new(v4.Position.X - position2.X, 0, v4.Position.Z - position2.Z).Magnitude > 0.1 then
+						local v6 = fn31(v4.Position, position2)
+						fn32({ v4.Position, v6 }, Color3.fromRGB(255, 210, 0))
+						fn36(v6)
+						v5:MoveTo(v6)
+						return
+					end
+
+					return
+				end
+
+				if not (Vector3.new(v4.Position.X - position2.X, 0, v4.Position.Z - position2.Z).Magnitude > 0.1) then
+					return
+				end
+				local v6 = fn31(v4.Position, position2)
+				fn32({ v4.Position, v6 }, Color3.fromRGB(255, 210, 0))
+				fn36(v6)
+				v5:MoveTo(v6)
+			end
+		end
+
+		if tbl.ParryEvent then
+			RunService.Heartbeat:Connect(function()
+				if tbl2.autoParry and fn8() then
+					local v4 = fn5()
+					local v5 = fn3()
+
+					if v4 and v5 then
+						local humanoidRootPart = v4:FindFirstChild("HumanoidRootPart")
+
+						if humanoidRootPart and (humanoidRootPart.Position - v5.Position).Magnitude <= 9 and v4:GetAttribute("IsAttacking") then
+							local v6 = fn2()
+
+							if v6 then
+								if v6:GetAttribute("isRepairing") then
+									fn25(v6, v5)
+								elseif v6:GetAttribute("isHealing") then
+									fn25(v6, v5)
+								end
+							end
+
+							fn(tbl.ParryEvent)
+						end
+					end
+				end
+			end)
+		end
+
+		local n8 = 0
+
+		RunService.Heartbeat:Connect(function(deltaTime)
+			if not fn8() then
+				return
+			end
+			local v4 = fn2()
+			local v5 = fn3()
+			local humanoid = fn4()
+			if not v4 then
+				return
+			end
+
+			if not v5 then
+				return
+			end
+
+			if not humanoid then
+				return
+			end
+
+			if n7 > 0 and tick() > n7 and not tbl2.walkSpeed then
+				humanoid.WalkSpeed = walkSpeed
+				v3 = nil
+				n7 = 0
+			end
+
+			if tbl2.survNoSlow and humanoid.Health > 0 and not v4:GetAttribute("IsHooked") and not v4:GetAttribute("IsCarried") and humanoid.WalkSpeed < 16 then
+				humanoid.WalkSpeed = 16
+			end
+
+			local humanoidRootPart = fn5()
+
+			if humanoidRootPart then
+				humanoidRootPart = humanoidRootPart:FindFirstChild("HumanoidRootPart")
+
+				if humanoidRootPart and tbl2.dodgePathfind and tbl2.dodgeProbePaths then
+					fn37(v5.Position, humanoidRootPart.Position, 0.35)
+				elseif not (humanoidRootPart and tbl2.dodgeShowPath) and next(tbl11) then
+					fn18()
+				end
+			elseif not (humanoidRootPart and tbl2.dodgeShowPath) and next(tbl11) then
+				fn18()
+			end
+
+			if tbl2.fleeKiller and humanoidRootPart and (humanoidRootPart.Position - v5.Position).Magnitude <= tbl2.panicDist then
+				if v4:GetAttribute("isRepairing") then
+					fn25(v4, v5)
+				elseif v4:GetAttribute("isHealing") then
+					fn25(v4, v5)
+				end
+
+				fn38(humanoidRootPart.Position)
+			end
+
+			n8 += deltaTime
+			if n8 < 0.1 then
+				return
+			end
+			n8 = 0
+
+			if tbl2.fastVault and humanoid.Health > 50 and not v4:GetAttribute("isVaulting") then
+				for _, item in ipairs(CollectionService:GetTagged("VaultPoint")) do
+					if item:IsA("BasePart") and (item.Position - v5.Position).Magnitude <= 7 then
+						fn(tbl.VaultEvent, item, v4:GetAttribute("Sprinting") or false)
+						break
+					end
+				end
+			end
+
+			if tbl2.autoEscape then
+				for _, item in ipairs(CollectionService:GetTagged("ExitPoint")) do
+					if item:IsA("BasePart") and (item.Position - v5.Position).Magnitude <= 8 then
+						fn(tbl.LeverEvent, item, true)
+						return
+					end
+				end
+			end
+		end)
+	end
+
+	local function fn19(arg)
+		if tbl2.noFallDmg then
+			local humanoid = arg:FindFirstChildOfClass("Humanoid")
+
+			if humanoid then
+				humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+				humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+			end
+		end
+	end
+
+	local callback, callback2, callback3
+
+	do
+		local function fn20(arg)
+			local v = fn3()
+
+			if v and arg then
+				local n3 = 22
+				local n4 = arg - v.Position
+				local magnitude = n4.Magnitude
+
+				if not (magnitude <= n3) then
+					local unit = n4.Unit
+					local v2 = math.ceil(magnitude / n3)
+
+					task.spawn(function()
+						for i = 1, v2 do
+							local v3 = fn3()
+
+							if v3 then
+								v3.CFrame = v3.CFrame + unit * math.min(22, magnitude - (i - 1) * n3)
+								RunService.Heartbeat:Wait()
+								continue
+							end
+
+							return
+						end
+
+						local v3 = fn3
+						local v4 = fn3()
+
+						if v4 then
+							v4.CFrame = CFrame.new(arg + Vector3.new(0, 3, 0)) * (v4.CFrame - v4.CFrame.Position)
+						end
+					end)
+
+					return
+				end
+
+				v.CFrame = CFrame.new(arg + Vector3.new(0, 3, 0)) * (v.CFrame - v.CFrame.Position)
+			end
+		end
+
+		local function fn21(key, arg)
+			local v = fn3()
+
+			if v then
+				local v2
+				local v3
+
+				for _, item in ipairs(CollectionService:GetTagged(key)) do
+					if not item:IsA("BasePart") then
+						continue
+					end
+					local flag = not arg
+
+					if arg then
+						if not arg(item) then
+							continue
+						end
+					elseif not flag then
+						continue
+					end
+
+					local magnitude = (item.Position - v.Position).Magnitude
+
+					if v2 then
+						if magnitude < v2 then
+							v2 = magnitude
+							v3 = item
+						end
+					else
+						v2 = magnitude
+						v3 = item
+					end
+				end
+
+				if v3 then
+					return v3.Position
+				end
+				return v3
+			end
+
+			return nil
+		end
+
+		callback = function()
+			local GeneratorPoint = fn21("GeneratorPoint", function(generatorPoint)
+				local parent = generatorPoint.Parent
+				local attribute
+
+				if parent then
+					attribute = parent:GetAttribute("RepairProgress") or 0
+				else
+					attribute = 0
+				end
+
+				return attribute < 100
+			end)
+
+			if GeneratorPoint then
+				fn20(GeneratorPoint)
+			end
+		end
+
+		callback2 = function()
+			local ExitPoint = fn21("ExitPoint")
+
+			if ExitPoint then
+				fn20(ExitPoint)
+			end
+		end
+
+		callback3 = function()
+			local HookPoint = fn21("HookPoint")
+
+			if HookPoint then
+				fn20(HookPoint)
+			end
+		end
+	end
+
+	local v
+
+	do
+		local function fn20(position)
+			local v2, v3 = currentCamera:WorldToViewportPoint(position)
+			if v3 then
+				local vector2 = Vector2.new(currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2)
+				return (Vector2.new(v2.X, v2.Y) - vector2).Magnitude
+			end
+			return nil
+		end
+
+		local function fn21()
+			local y = currentCamera.ViewportSize.Y
+			local v2 = math.rad(math.clamp(tbl2.aimFOV, 1, 178) / 2)
+			local v3 = math.rad(math.clamp(currentCamera.FieldOfView, 1, 178) / 2)
+			return math.tan(v2) / math.tan(v3) * (y / 2)
+		end
+
+		local function fn22()
+			local tbl9 = {}
+
+			if fn6() then
+				for _, item in ipairs(fn9()) do
+					tbl9[#tbl9 + 1] = item.char
+				end
+
+				return tbl9
+			end
+
+			if fn7() then
+				local v2 = fn5()
+				if v2 then
+					tbl9[#tbl9 + 1] = v2
+					return tbl9
+				end
+			end
+
+			return tbl9
+		end
+
+		local function fn23()
+			local v2 = fn21()
+			local v3
+			local v4
+
+			for _, item in ipairs(fn22()) do
+				local humanoidRootPart = item:FindFirstChild(tbl2.aimPart)
+
+				if not humanoidRootPart then
+					humanoidRootPart = item:FindFirstChild("HumanoidRootPart")
+					if not humanoidRootPart then
+						continue
+					end
+				end
+
+				local v5 = fn20(humanoidRootPart.Position)
+
+				if v5 and v5 <= v2 then
+					if v3 then
+						if v5 < v3 then
+							v3 = v5
+							v4 = humanoidRootPart
+						end
+					else
+						v3 = v5
+						v4 = humanoidRootPart
+					end
+				end
+			end
+
+			return v4
+		end
+
+		local v2
+
+		if Drawing then
+			local ok, result = pcall(function()
+				return Drawing.new("Circle")
+			end)
+
+			local v3
+
+			if ok then
+				local v4
+
+				if result then
+					result.Thickness = 1.6
+					result.NumSides = 64
+					result.Filled = false
+					result.Transparency = 1
+					result.Color = Color3.new(1, 1, 1)
+					result.Visible = false
+					v = result
+				else
+					v = v4
+				end
+			else
+				v = v3
+			end
+		else
+			v = v2
+		end
+
+		local function fn24()
+			local aimbot = tbl2.aimbot
+
+			if aimbot then
+				aimbot = tbl2.aimActive
+				if not aimbot then
+					return tbl2.aimAlwaysMobile
+				end
+			end
+
+			return aimbot
+		end
+
+		RunService.RenderStepped:Connect(function()
+			if v then
+				if tbl2.aimVisFOV then
+					v.Radius = fn21()
+					v.Position = Vector2.new(currentCamera.ViewportSize.X / 2, currentCamera.ViewportSize.Y / 2)
+					local v3 = v
+					local color
+
+					if fn24() then
+						color = Color3.fromRGB(0, 255, 140)
+					else
+						color = Color3.new(1, 1, 1)
+					end
+
+					v3.Color = color
+					v.Visible = true
+				else
+					v.Visible = false
+				end
+			end
+
+			if fn24() then
+				local v3 = fn23()
+
+				if v3 then
+					local position = v3.Position
+
+					if tbl2.aimPredict and v3.Parent then
+						local humanoidRootPart = v3.Parent:FindFirstChild("HumanoidRootPart")
+
+						if humanoidRootPart then
+							position += humanoidRootPart.AssemblyLinearVelocity * 0.08
+						end
+					end
+
+					local n3 = math.clamp(1 - tbl2.aimSmooth, 0.05, 1)
+					currentCamera.CFrame = currentCamera.CFrame:Lerp(CFrame.new(currentCamera.CFrame.Position, position), n3)
+					local v4 = fn3()
+
+					if v4 then
+						local vector = Vector3.new(position.X, v4.Position.Y, position.Z)
+
+						if (vector - v4.Position).Magnitude > 0.1 then
+							v4.CFrame = v4.CFrame:Lerp(CFrame.lookAt(v4.Position, vector), n3)
+						end
+					end
+				end
+			end
+		end)
+	end
+
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "VD_AimBtn"
+	screenGui.ResetOnSpawn = false
+	screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	screenGui.IgnoreGuiInset = true
+	screenGui.Enabled = false
+	local hui
+
+	if gethui then
+		hui = gethui() or game:GetService("CoreGui")
+	else
+		hui = game:GetService("CoreGui")
+	end
+
+	screenGui.Parent = hui
+	local fn20
+
+	do
+		local textButton = Instance.new("TextButton")
+		textButton.Name = "Toggle"
+		textButton.Size = UDim2.new(0, 116, 0, 116)
+		textButton.Position = UDim2.new(0.81999999284744263, 0, 0.55000001192092896, 0)
+		textButton.AnchorPoint = Vector2.new(0.5, 0.5)
+		textButton.AutoButtonColor = false
+		textButton.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
+		textButton.BackgroundTransparency = 0.15
+		textButton.Text = "AIM\nOFF"
+		textButton.Font = Enum.Font.GothamBold
+		textButton.TextSize = 20
+		textButton.TextColor3 = Color3.fromRGB(235, 235, 235)
+		textButton.Parent = screenGui
+		local uiCorner = Instance.new("UICorner")
+		uiCorner.CornerRadius = UDim.new(1, 0)
+		uiCorner.Parent = textButton
+		local uiStroke = Instance.new("UIStroke")
+		uiStroke.Thickness = 2
+		uiStroke.Color = Color3.fromRGB(120, 120, 130)
+		uiStroke.Parent = textButton
+
+		local function fn21()
+			if tbl2.aimActive then
+				textButton.Text = "AIM\nON"
+				textButton.BackgroundColor3 = Color3.fromRGB(0, 150, 80)
+				uiStroke.Color = Color3.fromRGB(0, 255, 140)
+				return
+			end
+
+			textButton.Text = "AIM\nOFF"
+			textButton.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
+			uiStroke.Color = Color3.fromRGB(120, 120, 130)
+		end
+
+		local dragging
+		local flag
+		local position
+		local position2
+
+		textButton.InputBegan:Connect(function(input)
+			if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then
+				return
+			end
+			dragging = true
+			flag = false
+			position = input.Position
+			position2 = textButton.Position
+		end)
+
+		UserInputService.InputChanged:Connect(function(input)
+			if dragging then
+				if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then
+					return
+				end
+				local n3 = input.Position - position
+
+				if n3.Magnitude > 6 then
+					flag = true
+				end
+
+				textButton.Position = UDim2.new(position2.X.Scale, position2.X.Offset + n3.X, position2.Y.Scale, position2.Y.Offset + n3.Y)
+			end
+		end)
+
+		UserInputService.InputEnded:Connect(function(input)
+			if input.UserInputType ~= Enum.UserInputType.MouseButton1 and input.UserInputType ~= Enum.UserInputType.Touch then
+				return
+			end
+
+			if dragging and not flag then
+				tbl2.aimActive = not tbl2.aimActive
+				fn21()
+			end
+
+			dragging = false
+		end)
+
+		fn20 = function(enabled)
+			screenGui.Enabled = enabled
+			if enabled then
+				return
+			end
+			tbl2.aimActive = false
+			fn21()
+		end
+	end
+
+	RunService.Heartbeat:Connect(function(deltaTime)
+		if tbl2.walkSpeed then
+			local humanoid = fn4()
+			local v2 = fn3()
+
+			if humanoid and v2 then
+				if tbl2.speedMethod ~= "WalkSpeed" then
+					local moveDirection = humanoid.MoveDirection
+					if not (moveDirection.Magnitude > 0) then
+						return
+					end
+					v2.CFrame = v2.CFrame + moveDirection * (tbl2.speedValue * deltaTime)
+					return
+				end
+
+				humanoid.WalkSpeed = tbl2.speedValue
+			end
+		end
+	end)
+
+	local fn21
+	local connection2
+
+	fn21 = function(arg)
+		if arg then
+			if not connection2 then
+				connection2 = RunService.Stepped:Connect(function()
+					local v2 = fn2()
+
+					if v2 then
+						for _, descendant in ipairs(v2:GetDescendants()) do
+							if descendant:IsA("BasePart") and descendant.CanCollide then
+								descendant.CanCollide = false
+							end
+						end
+					end
+				end)
+			end
+		elseif connection2 then
+			connection2:Disconnect()
+			connection2 = nil
+		end
+	end
+
+	local fn22, fn23
+
+	do
+		local flag = false
+		local connection3
+
+		fn22 = function()
+			if flag then
+				return
+			end
+			local v2 = fn2()
+			local v3 = fn3
+			local parent = fn3()
+			local v4 = fn4()
+
+			if v2 and parent and v4 then
+				flag = true
+				v4.PlatformStand = true
+				local bodyGyro = Instance.new("BodyGyro")
+				bodyGyro.Name = "VD_FlyGyro"
+				bodyGyro.P = 90000
+				bodyGyro.D = 500
+				bodyGyro.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+				bodyGyro.CFrame = currentCamera.CFrame
+				bodyGyro.Parent = parent
+				local bodyVelocity = Instance.new("BodyVelocity")
+				bodyVelocity.Name = "VD_Fly"
+				bodyVelocity.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+				bodyVelocity.Velocity = Vector3.zero
+				bodyVelocity.P = 1250
+				bodyVelocity.Parent = parent
+
+				connection3 = RunService.RenderStepped:Connect(function()
+					if tbl2.fly then
+						if flag then
+							local cFrame = currentCamera.CFrame
+							bodyGyro.CFrame = cFrame
+							local vector = Vector3.zero
+
+							if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+								vector = Vector3.zero + cFrame.LookVector
+							end
+
+							if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+								vector -= cFrame.LookVector
+							end
+
+							if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+								vector -= cFrame.RightVector
+							end
+
+							if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+								vector += cFrame.RightVector
+							end
+
+							if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+								vector += Vector3.new(0, 1, 0)
+							end
+
+							if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+								vector -= Vector3.new(0, 1, 0)
+							end
+
+							local v5 = bodyVelocity
+							local vector2
+
+							if not (vector.Magnitude > 0) then
+								vector2 = Vector3.zero
+							else
+								vector2 = vector.Unit
+
+								if not vector2 then
+									vector2 = Vector3.zero
+									v5.Velocity = vector2 * tbl2.flySpeed
+									return
+								end
+							end
+
+							v5.Velocity = vector2 * tbl2.flySpeed
+							return
+						end
+
+						bodyVelocity.Velocity = Vector3.zero
+						return
+					end
+
+					bodyVelocity.Velocity = Vector3.zero
+				end)
+			end
+		end
+
+		fn23 = function()
+			flag = false
+
+			if connection3 then
+				connection3:Disconnect()
+				connection3 = nil
+			end
+
+			local v2 = fn3()
+
+			if v2 then
+				for _, item in ipairs({ "VD_Fly", "VD_FlyGyro" }) do
+					local v3 = v2:FindFirstChild(item)
+
+					if v3 then
+						v3:Destroy()
+					end
+				end
+			end
+
+			local v3 = fn4()
+
+			if v3 then
+				v3.PlatformStand = false
+			end
+		end
+	end
+
+	RunService.Heartbeat:Connect(function()
+		if tbl2.jumpPower or tbl2.infJump then
+			local humanoid = fn4()
+
+			if humanoid then
+				humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+
+				if tbl2.jumpPower then
+					if humanoid.UseJumpPower ~= nil then
+						humanoid.UseJumpPower = true
+					end
+
+					humanoid.JumpPower = tbl2.jumpValue
+				end
+			end
+		end
+	end)
+
+	UserInputService.JumpRequest:Connect(function()
+		if tbl2.infJump then
+			local v2 = fn4()
+
+			if v2 then
+				v2:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+				v2:ChangeState(Enum.HumanoidStateType.Jumping)
+			end
+		end
+	end)
+
+	local function callback4()
+		if tbl2.perfFPSBoost then
+			pcall(function()
+				Lighting.GlobalShadows = false
+				Lighting.Brightness = 1
+				local terrain = Workspace:FindFirstChildOfClass("Terrain")
+
+				if terrain then
+					terrain.WaterWaveSize = 0
+					terrain.WaterWaveSpeed = 0
+					terrain.WaterReflectance = 0
+					terrain.WaterTransparency = 1
+				end
+
+				for _, descendant in ipairs(Workspace:GetDescendants()) do
+					if descendant:IsA("ParticleEmitter") or descendant:IsA("Trail") and descendant.Name ~= "VD_Trail" then
+						descendant.Enabled = false
+					else
+						if descendant:IsA("Smoke") then
+							descendant.Enabled = false
+							continue
+						end
+
+						if descendant:IsA("Fire") then
+							descendant.Enabled = false
+							continue
+						end
+
+						if descendant:IsA("Sparkles") then
+							descendant.Enabled = false
+							continue
+						end
+
+						if descendant:IsA("Beam") then
+							if descendant.Name ~= "VD_DodgePathBeam" then
+								descendant.Enabled = false
+								continue
+							end
+
+							if descendant:IsA("Explosion") then
+								descendant.Visible = false
+							elseif descendant:IsA("MeshPart") then
+								descendant.Material = Enum.Material.Plastic
+							end
+						elseif descendant:IsA("Explosion") then
+							descendant.Visible = false
+						elseif descendant:IsA("MeshPart") then
+							descendant.Material = Enum.Material.Plastic
+						end
+					end
+				end
+
+				for _, child in ipairs(Lighting:GetChildren()) do
+					if child:IsA("BlurEffect") then
+						child.Enabled = false
+					elseif child:IsA("SunRaysEffect") then
+						child.Enabled = false
+					elseif child:IsA("DepthOfFieldEffect") then
+						child.Enabled = false
+					end
+				end
+
+				if sethiddenproperty then
+					pcall(sethiddenproperty, localPlayer, "SimulationRadius", math.huge)
+				end
+
+				if setfpscap then
+					pcall(setfpscap, 0)
+				end
+			end)
+		end
+	end
+
+	localPlayer.CharacterAdded:Connect(function(character)
+		character:WaitForChild("Humanoid")
+		task.wait(0.2)
+		fn19(character)
+
+		if tbl2.noclip then
+			fn21(true)
+		end
+
+		if tbl2.fly then
+			task.wait(0.3)
+			fn22()
+		end
+	end)
+
+	local lib = loadstring(game:HttpGet("https://f.spacehub.wtf/Library/Mac.lua"))()
+
+	local violenceDistrictWindow = lib:Window({
+		Title = "Violence District",
+		Subtitle = "",
+		DragStyle = 1,
+		DisabledWindowControls = {},
+		ShowUserInfo = true,
+		Keybind = Enum.KeyCode.LeftControl,
+		AcrylicBlur = true,
+	})
+
+	violenceDistrictWindow:CreateMinimizer({ Icon = "rbxassetid://81669320319405" })
+	violenceDistrictWindow:Notify({ Title = "Violence District", Description = "Loaded — good hunting.", Lifetime = 5 })
+
+	local tbl9 = {
+		UIBlur = violenceDistrictWindow:GlobalSetting({
+			Name = "UI Blur",
+			Default = violenceDistrictWindow:GetAcrylicBlurState(),
+			Callback = function(arg)
+				violenceDistrictWindow:SetAcrylicBlurState(arg)
+			end,
+		}),
+		Notifications = violenceDistrictWindow:GlobalSetting({
+			Name = "Notifications",
+			Default = violenceDistrictWindow:GetNotificationsState(),
+			Callback = function(arg)
+				violenceDistrictWindow:SetNotificationsState(arg)
+			end,
+		}),
+		ShowUserInfo = violenceDistrictWindow:GlobalSetting({
+			Name = "Show User Info",
+			Default = violenceDistrictWindow:GetUserInfoState(),
+			Callback = function(arg)
+				violenceDistrictWindow:SetUserInfoState(arg)
+			end,
+		}),
+	}
+
+	local tbl10
+	local v2 = violenceDistrictWindow:TabGroup()
+
+	tbl10 = {
+		Visual = v2:Tab({ Name = "Visual", Image = "eye" }),
+		Killer = v2:Tab({ Name = "Killer", Image = "axe" }),
+		Surv = v2:Tab({ Name = "Survivor", Image = "heart-pulse" }),
+		TP = v2:Tab({ Name = "Teleport", Image = "navigation" }),
+		Aim = v2:Tab({ Name = "Aimbot", Image = "crosshair" }),
+		Misc = v2:Tab({ Name = "Misc", Image = "move" }),
+		Perf = v2:Tab({ Name = "Performance", Image = "gauge" }),
+		Settings = v2:Tab({ Name = "Settings", Image = "rbxassetid://10734950309" }),
+	}
+
+	do
+		local tbl11 = {}
+		local tbl12 = {}
+
+		local function fn24(arg)
+			tbl11[#tbl11 + 1] = arg
+			return arg
+		end
+
+		local function fn25(arg)
+			tbl12[#tbl12 + 1] = arg
+			return arg
+		end
+
+		local function fn26(item, arg)
+			pcall(function()
+				item:SetVisibility(arg)
+			end)
+		end
+
+		local function fn27()
+			for _, item in ipairs(tbl11) do
+				fn26(item, true)
+			end
+
+			for _, item in ipairs(tbl12) do
+				fn26(item, true)
+			end
+		end
+
+		local playerEspSection = tbl10.Visual:Section({ Side = "Left", Name = "Player ESP" })
+		local objectEspSection = tbl10.Visual:Section({ Side = "Right", Name = "Object ESP" })
+		local trailsSection = tbl10.Visual:Section({ Side = "Right", Name = "Trails" })
+		local cameraSection = tbl10.Visual:Section({ Side = "Left", Name = "Camera" })
+		local skySection = tbl10.Visual:Section({ Side = "Right", Name = "Sky" })
+		local movePathSection = tbl10.Visual:Section({ Side = "Left", Name = "Move Path" })
+		local crosshairSection = tbl10.Visual:Section({ Side = "Right", Name = "Crosshair" })
+
+		playerEspSection:Toggle({
+			Name = "Survivor ESP",
+			Default = false,
+			Callback = function(espSurvivor)
+				tbl2.espSurvivor = espSurvivor
+			end,
+		}, "vd_espSurv")
+
+		playerEspSection:Toggle({
+			Name = "Killer ESP",
+			Default = false,
+			Callback = function(espKiller)
+				tbl2.espKiller = espKiller
+			end,
+		}, "vd_espKill")
+
+		playerEspSection:Toggle({
+			Name = "Box ESP (windows)",
+			Default = false,
+			Callback = function(boxEsp)
+				tbl2.boxEsp = boxEsp
+			end,
+		}, "vd_boxEsp")
+
+		playerEspSection:Toggle({
+			Name = "SCP ESP",
+			Default = false,
+			Callback = function(espSCP)
+				tbl2.espSCP = espSCP
+
+				if espSCP then
+					fn10()
+				end
+			end,
+		}, "vd_espSCP")
+
+		playerEspSection:Toggle({
+			Name = "Name Tags",
+			Default = false,
+			Callback = function(nameTags)
+				tbl2.nameTags = nameTags
+			end,
+		}, "vd_names")
+
+		playerEspSection:Toggle({
+			Name = "Distance Labels",
+			Default = false,
+			Callback = function(distLabels)
+				tbl2.distLabels = distLabels
+			end,
+		}, "vd_dist")
+
+		playerEspSection:Colorpicker({
+			Name = "Survivor Color",
+			Default = tbl2.colSurv,
+			Callback = function(colSurv)
+				tbl2.colSurv = colSurv
+			end,
+		}, "vd_colSurv")
+
+		playerEspSection:Colorpicker({
+			Name = "Killer Color",
+			Default = tbl2.colKill,
+			Callback = function(colKill)
+				tbl2.colKill = colKill
+			end,
+		}, "vd_colKill")
+
+		playerEspSection:Colorpicker({
+			Name = "SCP Color",
+			Default = tbl2.colSCP,
+			Callback = function(colSCP)
+				tbl2.colSCP = colSCP
+			end,
+		}, "vd_colSCP")
+
+		objectEspSection:Toggle({
+			Name = "Generator ESP",
+			Default = false,
+			Callback = function(espGen)
+				tbl2.espGen = espGen
+			end,
+		}, "vd_espGen")
+
+		objectEspSection:Toggle({
+			Name = "Hook ESP",
+			Default = false,
+			Callback = function(espHook)
+				tbl2.espHook = espHook
+			end,
+		}, "vd_espHook")
+
+		objectEspSection:Toggle({
+			Name = "Nearest Hook Only",
+			Default = false,
+			Callback = function(nearestHookOnly)
+				tbl2.nearestHookOnly = nearestHookOnly
+			end,
+		}, "vd_hookNear")
+
+		objectEspSection:Toggle({
+			Name = "Pallet ESP",
+			Default = false,
+			Callback = function(espPallet)
+				tbl2.espPallet = espPallet
+			end,
+		}, "vd_espPallet")
+
+		objectEspSection:Toggle({
+			Name = "Window ESP",
+			Default = false,
+			Callback = function(espWindow)
+				tbl2.espWindow = espWindow
+			end,
+		}, "vd_espWindow")
+
+		objectEspSection:Toggle({
+			Name = "Exit Gate ESP",
+			Default = false,
+			Callback = function(espGate)
+				tbl2.espGate = espGate
+			end,
+		}, "vd_espGate")
+
+		objectEspSection:Colorpicker({
+			Name = "Window Color",
+			Default = tbl2.colWindow,
+			Callback = function(colWindow)
+				tbl2.colWindow = colWindow
+			end,
+		}, "vd_colWindow")
+
+		objectEspSection:Slider({
+			Name = "ESP Max Distance",
+			Default = 1000,
+			Minimum = 50,
+			Maximum = 5000,
+			Precision = 0,
+			Callback = function(espMaxDist)
+				tbl2.espMaxDist = espMaxDist
+			end,
+		}, "vd_espMax")
+
+		trailsSection:Toggle({
+			Name = "Trails (others)",
+			Default = false,
+			Callback = function(trailOn)
+				tbl2.trailOn = trailOn
+			end,
+		}, "vd_trailOn")
+
+		trailsSection:Colorpicker({
+			Name = "Others Trail Color",
+			Default = tbl2.trailColOther,
+			Callback = function(trailColOther)
+				tbl2.trailColOther = trailColOther
+			end,
+		}, "vd_trailColO")
+
+		trailsSection:Toggle({
+			Name = "Self Trail",
+			Default = false,
+			Callback = function(trailSelf)
+				tbl2.trailSelf = trailSelf
+			end,
+		}, "vd_trailSelf")
+
+		trailsSection:Colorpicker({
+			Name = "Self Trail Color",
+			Default = tbl2.trailColSelf,
+			Callback = function(trailColSelf)
+				tbl2.trailColSelf = trailColSelf
+			end,
+		}, "vd_trailColS")
+
+		trailsSection:Toggle({
+			Name = "RGB Trails",
+			Default = false,
+			Callback = function(trailRGB)
+				tbl2.trailRGB = trailRGB
+			end,
+		}, "vd_trailRGB")
+
+		trailsSection:Slider({
+			Name = "RGB Trail Speed",
+			Default = 1,
+			Minimum = 0.1,
+			Maximum = 10,
+			Precision = 1,
+			Callback = function(trailRGBSpeed)
+				tbl2.trailRGBSpeed = trailRGBSpeed
+			end,
+		}, "vd_trailRGBspd")
+
+		trailsSection:Slider({
+			Name = "Trail Length (s)",
+			Default = 2,
+			Minimum = 0.5,
+			Maximum = 10,
+			Precision = 1,
+			Callback = function(trailTime)
+				tbl2.trailTime = trailTime
+			end,
+		}, "vd_trailTime")
+
+		cameraSection:Toggle({
+			Name = "Remove Fog",
+			Default = false,
+			Callback = function(removeFog)
+				tbl2.removeFog = removeFog
+				fn12()
+			end,
+		}, "vd_fog")
+
+		cameraSection:Toggle({
+			Name = "Fullbright",
+			Default = false,
+			Callback = function(fullbright)
+				tbl2.fullbright = fullbright
+				fn14()
+			end,
+		}, "vd_fullbright")
+
+		cameraSection:Toggle({
+			Name = "Custom FOV",
+			Default = false,
+			Callback = function(customFOV)
+				tbl2.customFOV = customFOV
+				if customFOV then
+					return
+				end
+				currentCamera.FieldOfView = 70
+			end,
+		}, "vd_fovOn")
+
+		cameraSection:Slider({
+			Name = "Field of View",
+			Default = 70,
+			Minimum = 40,
+			Maximum = 120,
+			Precision = 0,
+			Callback = function(fovValue)
+				tbl2.fovValue = fovValue
+			end,
+		}, "vd_fov")
+
+		skySection:Toggle({
+			Name = "Sky Color",
+			Default = false,
+			Callback = function(skyOn)
+				tbl2.skyOn = skyOn
+				if skyOn then
+					return
+				end
+				fn16()
+			end,
+		}, "vd_skyOn")
+
+		skySection:Colorpicker({
+			Name = "Sky Tint",
+			Default = tbl2.skyColor,
+			Callback = function(skyColor)
+				tbl2.skyColor = skyColor
+			end,
+		}, "vd_skyCol")
+
+		skySection:Toggle({
+			Name = "RGB Sky",
+			Default = false,
+			Callback = function(skyRGB)
+				tbl2.skyRGB = skyRGB
+			end,
+		}, "vd_skyRGB")
+
+		skySection:Slider({
+			Name = "RGB Sky Speed",
+			Default = 1,
+			Minimum = 0.1,
+			Maximum = 10,
+			Precision = 1,
+			Callback = function(skyRGBSpeed)
+				tbl2.skyRGBSpeed = skyRGBSpeed
+			end,
+		}, "vd_skyRGBspd")
+
+		movePathSection:Toggle({
+			Name = "Move Path",
+			Default = false,
+			Callback = function(movePath)
+				tbl2.movePath = movePath
+			end,
+		}, "vd_movePath")
+
+		movePathSection:Slider({
+			Name = "Path Thickness",
+			Default = 2,
+			Minimum = 1,
+			Maximum = 6,
+			Precision = 0,
+			Callback = function(movePathThick)
+				tbl2.movePathThick = movePathThick
+			end,
+		}, "vd_movePathThick")
+
+		movePathSection:Label({ Text = "Traces where everyone walked. Legs near you glow red, far ones green." })
+
+		crosshairSection:Toggle({
+			Name = "Custom Crosshair",
+			Default = false,
+			Callback = function(crossOn)
+				tbl2.crossOn = crossOn
+			end,
+		}, "vd_crossOn")
+
+		crosshairSection:Dropdown({
+			Name = "Crosshair Mode",
+			Multi = false,
+			Required = true,
+			Options = { "Cross", "Swastika" },
+			Default = 1,
+			Callback = function(crossMode)
+				tbl2.crossMode = crossMode
+			end,
+		}, "vd_crossMode")
+
+		crosshairSection:Colorpicker({
+			Name = "Crosshair Color",
+			Default = tbl2.crossColor,
+			Callback = function(crossColor)
+				tbl2.crossColor = crossColor
+			end,
+		}, "vd_crossCol")
+
+		crosshairSection:Toggle({
+			Name = "RGB Crosshair",
+			Default = false,
+			Callback = function(crossRGB)
+				tbl2.crossRGB = crossRGB
+			end,
+		}, "vd_crossRGB")
+
+		crosshairSection:Slider({
+			Name = "RGB Speed",
+			Default = 1,
+			Minimum = 0.1,
+			Maximum = 10,
+			Precision = 1,
+			Callback = function(crossRGBSpeed)
+				tbl2.crossRGBSpeed = crossRGBSpeed
+			end,
+		}, "vd_crossRGBspd")
+
+		crosshairSection:Slider({
+			Name = "Spin Speed (°/s)",
+			Default = 0,
+			Minimum = 0,
+			Maximum = 720,
+			Precision = 0,
+			Callback = function(crossRotSpeed)
+				tbl2.crossRotSpeed = crossRotSpeed
+			end,
+		}, "vd_crossSpin")
+
+		crosshairSection:Slider({
+			Name = "Crosshair Radius",
+			Default = 18,
+			Minimum = 4,
+			Maximum = 120,
+			Precision = 0,
+			Callback = function(crossRadius)
+				tbl2.crossRadius = crossRadius
+			end,
+		}, "vd_crossRad")
+
+		crosshairSection:Slider({
+			Name = "Crosshair Thickness",
+			Default = 2,
+			Minimum = 1,
+			Maximum = 8,
+			Precision = 0,
+			Callback = function(crossThick)
+				tbl2.crossThick = crossThick
+			end,
+		}, "vd_crossThick")
+
+		local v3 = fn24(tbl10.Killer:Section({ Side = "Left", Name = "Offense" }))
+		local v4 = fn24(tbl10.Killer:Section({ Side = "Right", Name = "Protection" }))
+
+		fn24(v3:Toggle({
+			Name = "Burst Attack",
+			Default = false,
+			Callback = function(burstAttack)
+				tbl2.burstAttack = burstAttack
+			end,
+		}, "vd_burst"))
+
+		fn24(v3:Toggle({
+			Name = "Instant Kill (carry+hook)",
+			Default = false,
+			Callback = function(instantKill)
+				tbl2.instantKill = instantKill
+			end,
+		}, "vd_instakill"))
+
+		fn24(v3:Toggle({
+			Name = "Auto Kill",
+			Default = false,
+			Callback = function(autoKill)
+				tbl2.autoKill = autoKill
+			end,
+		}, "vd_autokill"))
+
+		fn24(v3:Slider({
+			Name = "Auto Kill Delay",
+			Default = 0.15,
+			Minimum = 0.05,
+			Maximum = 1,
+			Precision = 2,
+			Callback = function(autoKillDelay)
+				tbl2.autoKillDelay = autoKillDelay
+			end,
+		}, "vd_killdelay"))
+
+		fn24(v3:Slider({
+			Name = "Kill Range",
+			Default = 12,
+			Minimum = 4,
+			Maximum = 60,
+			Precision = 0,
+			Callback = function(killRange)
+				tbl2.killRange = killRange
+			end,
+		}, "vd_killrange"))
+
+		fn24(v4:Toggle({
+			Name = "Anti Blind",
+			Default = false,
+			Callback = function(antiBlind)
+				tbl2.antiBlind = antiBlind
+			end,
+		}, "vd_antiblind"))
+
+		fn24(v4:Toggle({
+			Name = "No Pallet Stun",
+			Default = false,
+			Callback = function(noPalletStun)
+				tbl2.noPalletStun = noPalletStun
+			end,
+		}, "vd_nostun"))
+
+		fn24(v4:Toggle({
+			Name = "No Slowdown",
+			Default = false,
+			Callback = function(killNoSlow)
+				tbl2.killNoSlow = killNoSlow
+			end,
+		}, "vd_killnoslow"))
+
+		local v5 = fn25(tbl10.Surv:Section({ Side = "Left", Name = "Actions" }))
+		local v6 = fn25(tbl10.Surv:Section({ Side = "Right", Name = "Evasion" }))
+
+		fn25(v5:Toggle({
+			Name = "Auto Perfect (skill check)",
+			Default = false,
+			Callback = function(autoPerfect)
+				tbl2.autoPerfect = autoPerfect
+			end,
+		}, "vd_autoperfect"))
+
+		fn25(v5:Dropdown({
+			Name = "Auto Perfect Mode",
+			Multi = false,
+			Required = true,
+			Options = { "Legit", "Blatant" },
+			Default = 1,
+			Callback = function(autoPerfectMode)
+				tbl2.autoPerfectMode = autoPerfectMode
+			end,
+		}, "vd_autoperfect_mode"))
+
+		fn25(v5:Toggle({
+			Name = "Fast Vault",
+			Default = false,
+			Callback = function(fastVault)
+				tbl2.fastVault = fastVault
+			end,
+		}, "vd_fastvault"))
+
+		fn25(v5:Toggle({
+			Name = "No Slowdown",
+			Default = false,
+			Callback = function(survNoSlow)
+				tbl2.survNoSlow = survNoSlow
+			end,
+		}, "vd_survnoslow"))
+
+		fn25(v5:Toggle({
+			Name = "Auto Escape",
+			Default = false,
+			Callback = function(autoEscape)
+				tbl2.autoEscape = autoEscape
+			end,
+		}, "vd_autoescape"))
+
+		fn25(v5:Toggle({
+			Name = "Auto Parry",
+			Default = false,
+			Callback = function(autoParry)
+				tbl2.autoParry = autoParry
+			end,
+		}, "vd_autoparry"))
+
+		fn25(v5:Toggle({
+			Name = "No Fall Damage",
+			Default = false,
+			Callback = function(noFallDmg)
+				tbl2.noFallDmg = noFallDmg
+				local v7 = fn2()
+
+				if v7 then
+					fn19(v7)
+				end
+			end,
+		}, "vd_nofall"))
+
+		fn25(v6:Toggle({
+			Name = "Auto Dodge",
+			Default = false,
+			Callback = function(fleeKiller)
+				tbl2.fleeKiller = fleeKiller
+			end,
+		}, "vd_flee"))
+
+		fn25(v6:Toggle({
+			Name = "Pathfinding (avoid walls)",
+			Default = true,
+			Callback = function(dodgePathfind)
+				tbl2.dodgePathfind = dodgePathfind
+			end,
+		}, "vd_dodgepath"))
+
+		fn25(v6:Toggle({
+			Name = "Show Dodge Path",
+			Default = false,
+			Callback = function(dodgeShowPath)
+				tbl2.dodgeShowPath = dodgeShowPath
+				if dodgeShowPath then
+					return
+				end
+				fn18()
+			end,
+		}, "vd_dodgepathvis"))
+
+		fn25(v6:Toggle({
+			Name = "Always Probe Paths",
+			Default = false,
+			Callback = function(dodgeProbePaths)
+				tbl2.dodgeProbePaths = dodgeProbePaths
+			end,
+		}, "vd_dodgeprobe"))
+
+		fn25(v6:Slider({
+			Name = "Dodge Distance",
+			Default = 14,
+			Minimum = 4,
+			Maximum = 22,
+			Precision = 0,
+			Callback = function(fleeDist)
+				tbl2.fleeDist = fleeDist
+			end,
+		}, "vd_fleedist"))
+
+		fn25(v6:Slider({
+			Name = "Panic Distance",
+			Default = 26,
+			Minimum = 5,
+			Maximum = 40,
+			Precision = 0,
+			Callback = function(panicDist)
+				tbl2.panicDist = panicDist
+			end,
+		}, "vd_panicdist"))
+
+		fn25(v6:Label({ Text = "Auto Dodge breaks repairs/heals to kite. Pathfinding keeps it off walls." }))
+		local quickTeleportSection = tbl10.TP:Section({ Side = "Left", Name = "Quick Teleport" })
+		quickTeleportSection:Label({ Text = "Teleports hop in <25-stud steps to dodge net snapback." })
+		quickTeleportSection:Button({ Name = "Nearest Generator", Callback = callback })
+		quickTeleportSection:Button({ Name = "Nearest Exit Gate", Callback = callback2 })
+		quickTeleportSection:Button({ Name = "Nearest Hook", Callback = callback3 })
+		local aimbotSection = tbl10.Aim:Section({ Side = "Left", Name = "Aimbot" })
+		local tuningSection = tbl10.Aim:Section({ Side = "Right", Name = "Tuning" })
+
+		aimbotSection:Toggle({
+			Name = "Aimbot",
+			Default = false,
+			Callback = function(aimbot)
+				tbl2.aimbot = aimbot
+				fn20(aimbot)
+			end,
+		}, "vd_aim")
+
+		aimbotSection:Toggle({
+			Name = "Always Active",
+			Default = false,
+			Callback = function(aimAlwaysMobile)
+				tbl2.aimAlwaysMobile = aimAlwaysMobile
+			end,
+		}, "vd_aimmobile")
+
+		aimbotSection:Toggle({
+			Name = "Movement Prediction",
+			Default = false,
+			Callback = function(aimPredict)
+				tbl2.aimPredict = aimPredict
+			end,
+		}, "vd_aimpredict")
+
+		aimbotSection:Toggle({
+			Name = "Visible FOV",
+			Default = false,
+			Callback = function(aimVisFOV)
+				tbl2.aimVisFOV = aimVisFOV
+			end,
+		}, "vd_aimvisfov")
+
+		aimbotSection:Label({ Text = "Tap the floating AIM button to engage. Drag it to reposition." })
+
+		tuningSection:Slider({
+			Name = "Aim FOV",
+			Default = 90,
+			Minimum = 10,
+			Maximum = 360,
+			Precision = 0,
+			Callback = function(aimFOV)
+				tbl2.aimFOV = aimFOV
+			end,
+		}, "vd_aimfov")
+
+		tuningSection:Slider({
+			Name = "Aim Smoothness",
+			Default = 0.25,
+			Minimum = 0,
+			Maximum = 0.95,
+			Precision = 2,
+			Callback = function(aimSmooth)
+				tbl2.aimSmooth = aimSmooth
+			end,
+		}, "vd_aimsmooth")
+
+		tuningSection:Dropdown({
+			Name = "Target Part",
+			Multi = false,
+			Required = true,
+			Options = { "Head", "Torso", "HumanoidRootPart" },
+			Default = 1,
+			Callback = function(aimPart)
+				tbl2.aimPart = aimPart
+			end,
+		}, "vd_aimpart")
+
+		local speedSection = tbl10.Misc:Section({ Side = "Left", Name = "Speed" })
+		local airSection = tbl10.Misc:Section({ Side = "Right", Name = "Air" })
+		local jumpSection = tbl10.Misc:Section({ Side = "Left", Name = "Jump" })
+
+		local function toggleWalkSpeed()
+			tbl2.walkSpeed = not tbl2.walkSpeed
+
+			if not tbl2.walkSpeed then
+				local humanoid = fn4()
+
+				if humanoid then
+					humanoid.WalkSpeed = walkSpeed
+				end
+			end
+
+			local v7 = violenceDistrictWindow
+			local notify = violenceDistrictWindow.Notify
+			local tbl13 = { Title = "Misc" }
+			local str
+
+			if tbl2.walkSpeed then
+				str = "ON"
+			else
+				str = "OFF"
+			end
+
+			tbl13.Description = "Walk Speed " .. str
+			tbl13.Lifetime = 2
+			notify(v7, tbl13)
+		end
+
+		local function toggleNoclip()
+			tbl2.noclip = not tbl2.noclip
+			fn21(tbl2.noclip)
+			local v7 = violenceDistrictWindow
+			local notify = violenceDistrictWindow.Notify
+			local tbl13 = { Title = "Misc" }
+			local str
+
+			if tbl2.noclip then
+				str = "ON"
+			else
+				str = "OFF"
+			end
+
+			tbl13.Description = "Noclip " .. str
+			tbl13.Lifetime = 2
+			notify(v7, tbl13)
+		end
+
+		local function toggleFly()
+			tbl2.fly = not tbl2.fly
+
+			if tbl2.fly then
+				fn22()
+			else
+				fn23()
+			end
+
+			local v7 = violenceDistrictWindow
+			local notify = violenceDistrictWindow.Notify
+			local tbl13 = { Title = "Misc" }
+			local str
+
+			if tbl2.fly then
+				str = "ON"
+			else
+				str = "OFF"
+			end
+
+			tbl13.Description = "Fly " .. str
+			tbl13.Lifetime = 2
+			notify(v7, tbl13)
+		end
+
+		speedSection:Toggle({
+			Name = "Walk Speed",
+			Default = false,
+			Callback = function(walkSpeed2)
+				tbl2.walkSpeed = walkSpeed2
+
+				if not walkSpeed2 then
+					local humanoid = fn4()
+
+					if humanoid then
+						humanoid.WalkSpeed = walkSpeed
+					end
+				end
+			end,
+		}, "vd_ws")
+
+		speedSection:Slider({
+			Name = "Speed Value",
+			Default = 32,
+			Minimum = 16,
+			Maximum = 200,
+			Precision = 0,
+			Callback = function(speedValue)
+				tbl2.speedValue = speedValue
+			end,
+		}, "vd_wsval")
+
+		speedSection:Dropdown({
+			Name = "Speed Method",
+			Multi = false,
+			Required = true,
+			Options = { "WalkSpeed", "CFrame" },
+			Default = 1,
+			Callback = function(speedMethod)
+				tbl2.speedMethod = speedMethod
+			end,
+		}, "vd_wsmethod")
+
+		speedSection:Keybind({
+			Name = "Walk Speed Bind",
+			Blacklist = false,
+			Callback = function()
+				toggleWalkSpeed()
+			end,
+		}, "vd_kb_ws")
+
+		speedSection:Toggle({
+			Name = "Noclip",
+			Default = false,
+			Callback = function(noclip)
+				tbl2.noclip = noclip
+				fn21(noclip)
+			end,
+		}, "vd_noclip")
+
+		speedSection:Keybind({
+			Name = "Noclip Bind",
+			Blacklist = false,
+			Callback = function()
+				toggleNoclip()
+			end,
+		}, "vd_kb_noclip")
+
+		airSection:Toggle({
+			Name = "Fly",
+			Default = false,
+			Callback = function(fly)
+				tbl2.fly = fly
+				if fly then
+					fn22()
+					return
+				end
+				fn23()
+			end,
+		}, "vd_fly")
+
+		airSection:Slider({
+			Name = "Fly Speed",
+			Default = 60,
+			Minimum = 10,
+			Maximum = 300,
+			Precision = 0,
+			Callback = function(flySpeed)
+				tbl2.flySpeed = flySpeed
+			end,
+		}, "vd_flyspeed")
+
+		airSection:Keybind({
+			Name = "Fly Bind",
+			Blacklist = false,
+			Callback = function()
+				toggleFly()
+			end,
+		}, "vd_kb_fly")
+
+		jumpSection:Toggle({
+			Name = "Jump Power (+ unlock)",
+			Default = false,
+			Callback = function(jumpPower2)
+				tbl2.jumpPower = jumpPower2
+
+				if not jumpPower2 then
+					local humanoid = fn4()
+
+					if humanoid then
+						humanoid.JumpPower = jumpPower
+					end
+				end
+			end,
+		}, "vd_jp")
+
+		jumpSection:Slider({
+			Name = "Jump Value",
+			Default = 60,
+			Minimum = 50,
+			Maximum = 150,
+			Precision = 0,
+			Callback = function(jumpValue)
+				tbl2.jumpValue = jumpValue
+			end,
+		}, "vd_jpval")
+
+		jumpSection:Toggle({
+			Name = "Infinite Jump",
+			Default = false,
+			Callback = function(infJump)
+				tbl2.infJump = infJump
+			end,
+		}, "vd_infjump")
+
+		local boostSection = tbl10.Perf:Section({ Side = "Left", Name = "Boost" })
+
+		boostSection:Toggle({
+			Name = "FPS Boost (strip effects)",
+			Default = false,
+			Callback = function(perfFPSBoost)
+				tbl2.perfFPSBoost = perfFPSBoost
+				callback4()
+			end,
+		}, "vd_perf")
+
+		boostSection:Button({ Name = "Re-apply FPS Boost", Callback = callback4 })
+		boostSection:Label({ Text = "Strips particles, shadows, water & post FX." })
+
+		local function fn28()
+			if tbl2.removeFog then
+				fn12()
+			end
+
+			if tbl2.fullbright then
+				fn14()
+			end
+
+			if tbl2.skyOn then
+				local color
+
+				if tbl2.skyRGB then
+					color = Color3.fromHSV(n, 0.85, 1) or tbl2.skyColor
+				else
+					color = tbl2.skyColor
+				end
+
+				fn15(color)
+			end
+
+			if tbl2.perfFPSBoost then
+				callback4()
+			end
+
+			if tbl2.espSCP then
+				fn10()
+			end
+
+			if tbl2.trailOn then
+				n2 = 1
+			elseif tbl2.trailSelf then
+				n2 = 1
+			end
+
+			if tbl2.noclip then
+				fn21(true)
+			end
+
+			if tbl2.fly then
+				fn22()
+			end
+
+			if tbl2.aimbot then
+				fn20(true)
+			else
+				fn20(false)
+			end
+
+			if tbl2.customFOV then
+				currentCamera.FieldOfView = tbl2.fovValue
+			end
+
+			local v7 = fn2()
+
+			if v7 then
+				fn19(v7)
+			end
+		end
+
+		lib:SetFolder("SpaceHub/Games/Violence Distruct")
+		tbl10.Settings:InsertSettings()
+		tbl10.Visual:Select()
+		localPlayer:GetPropertyChangedSignal("Team"):Connect(fn27)
+
+		localPlayer.CharacterAdded:Connect(function()
+			task.wait(0.3)
+			fn27()
+		end)
+
+		fn27()
+
+		violenceDistrictWindow.onUnloaded(function()
+			fn21(false)
+			fn23()
+
+			if connection then
+				connection:Disconnect()
+			end
+
+			tbl2.removeFog = false
+			tbl2.fullbright = false
+			fn13()
+			fn16()
+
+			for _, item in ipairs(tbl6) do
+				pcall(function()
+					item.Visible = false
+					item:Remove()
+				end)
+			end
+
+			for _, item in ipairs({ tbl7, tbl8 }) do
+				for _, item2 in ipairs(item) do
+					pcall(function()
+						item2.Visible = false
+						item2:Remove()
+					end)
+				end
+			end
+
+			fn18()
+
+			if folder2 then
+				pcall(function()
+					folder2:Destroy()
+				end)
+			end
+
+			fn17()
+
+			for _, value in pairs(tbl3) do
+				pcall(function()
+					value:Destroy()
+				end)
+			end
+
+			for _, value in pairs(tbl4) do
+				pcall(function()
+					value.gui:Destroy()
+				end)
+			end
+
+			for k in pairs(tbl5) do
+				fn11(k)
+			end
+
+			if folder then
+				folder:Destroy()
+			end
+
+			if v then
+				pcall(function()
+					v.Visible = false
+					v:Remove()
+				end)
+			end
+
+			if screenGui then
+				pcall(function()
+					screenGui:Destroy()
+				end)
+			end
+
+			local humanoid = fn4()
+
+			if humanoid then
+				humanoid.WalkSpeed = walkSpeed
+				humanoid.JumpPower = jumpPower
+			end
+
+			currentCamera.FieldOfView = 70
+			print("[Violence District] Unloaded cleanly.")
+		end)
+
+		lib:LoadAutoLoadConfig()
+		task.defer(fn28)
+		task.delay(0.5, fn28)
+	end
+
+	return
+end
+
+print("[Space Hub]: Loading Key System...")
+loadstring(game:HttpGet("https://f.spacehub.wtf/loader.lua"))()
